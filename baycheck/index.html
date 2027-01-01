@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BayCheck — car repair shop, photo DVI &amp; bay management</title>
+<meta name="description" content="Self-hosted car repair workshop software: live bay board, 16-point photo Digital Vehicle Inspections, one-link customer approvals with phone signatures, parts inventory and invoicing. In English, Arabic and Bangla.">
+<meta property="og:title" content="BayCheck: run your auto repair shop from one place">
+<meta property="og:description" content="Live bay board, 16-point photo DVI, one-link customer estimate approvals, row-locked parts stock and invoicing on your own hosting.">
+<link rel="canonical" href="https://abumusab-tech.github.io/baycheck/">
+<meta property="og:url" content="https://abumusab-tech.github.io/baycheck/">
+<meta property="og:image" content="https://abumusab-tech.github.io/baycheck/img/bays.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--night:#061430;--navy:#0c2f70;--blue:#1d50af;--sky:#1e9bff;--hot:#d96e02;--lamp:#f5b36b;--ink:#151e2e;--soft:#5b697e;--mid:#3b4a63;--line:#e3eaf5;--edge:#c4d3ec;--tint:#f5f8fd;--pale:rgba(214,226,245,.84);--glass:rgba(255,255,255,.07);--rim:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}html.hold{overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","IBM Plex Sans Arabic","Hind Siliguri",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(ar){font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}:lang(bn){font-family:"Hind Siliguri","Plus Jakarta Sans",sans-serif}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.035em;color:var(--navy)}h3{font-size:22px}h4{font-size:17px}
+:is(:lang(ar),:lang(bn)):is(h1,h2,h3,h4,.eye,small,b,button,.kick,dt,.tag){letter-spacing:0!important}:is(:lang(ar),:lang(bn)):is(h1,h2,h3,h4){font-weight:700;line-height:1.35}
+a{color:var(--blue)}img{display:block;max-width:100%;height:auto}button{font:inherit;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.i{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+section{padding-block:clamp(72px,9.500vw,130px)}
+.tint{background:var(--tint);border-block:1px solid var(--line)}
+.head{max-width:760px;margin-bottom:clamp(36px,4.500vw,60px)}.head.mid{margin-inline:auto;text-align:center}.head.low{margin-bottom:18px}
+.eye{margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b95c00}.eye.blue{color:var(--blue)}
+.lead{margin-top:18px;font-size:18px;line-height:1.65;color:var(--soft)}
+.small{font-size:14.500px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.go.mid{justify-content:center;margin:-22px 0 44px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 18px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}.btn .i{width:16px;height:16px}
+.hot{background:#c96400;color:#fff;box-shadow:0 12px 28px -8px rgba(217,110,2,.65)}.hot:hover{background:#b35900}
+.ghost{background:var(--glass);border-color:var(--rim);color:#fff}.ghost:hover{background:rgba(255,255,255,.15)}
+.navy{background:var(--navy);color:#fff}.navy:hover{background:var(--blue)}
+.line{background:none;border-color:var(--edge);color:var(--blue)}.line:hover{background:#eaf1fc}
+.big{min-height:64px;padding:18px 38px;border-radius:14px;font-size:18.500px;font-weight:800}
+
+header{position:sticky;top:0;z-index:20;background:rgba(6,20,48,.95);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;align-items:center;gap:20px;min-height:78px}
+.me{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;line-height:1.1;flex:none}.me img{border-radius:10px;background:#0f2744;border:1px solid rgba(255,255,255,.18)}.me b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}.me small{display:block;margin-top:4px;font-size:10.500px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.links{display:flex;gap:2px}.links a{padding:9px 11px;border-radius:99px;font-size:15px;font-weight:600;text-decoration:none;color:rgba(226,234,248,.86);white-space:nowrap}.links a:hover{background:var(--glass);color:#fff}
+.acts{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.live{width:8px;height:8px;border-radius:50%;background:#fff}
+.sw{display:flex;padding:3px;border:1px solid var(--rim);border-radius:12px}.sw a{min-width:36px;min-height:36px;display:grid;place-items:center;border-radius:9px;color:var(--pale);font-size:14px;font-weight:700;text-decoration:none}.sw a[aria-current]{background:#fff;color:var(--navy)}
+
+.hero{position:relative;padding:clamp(40px,4vw,56px) 0 0;text-align:center;color:#fff;background:linear-gradient(transparent calc(100% - 190px),#fff calc(100% - 190px)),radial-gradient(60% 55% at 84% 22%,#1c4cab 0,transparent 100%),radial-gradient(55% 50% at 8% 78%,#123c8d 0,transparent 100%),var(--night);overflow:clip}
+h1{font-size:clamp(38px,5.300vw,66px);line-height:1.04;letter-spacing:-.045em}h1 em{font-style:normal;color:var(--sky)}
+:is(:lang(ar),:lang(bn)):is(h1){font-size:clamp(34px,4.800vw,60px)}
+.sub{max-width:760px;margin:22px auto 0;font-size:clamp(16.500px,1.400vw,18px);line-height:1.65;color:var(--pale)}
+.hero .go{justify-content:center;margin-top:28px}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}.checks li{display:flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(255,255,255,.13);border-radius:99px;background:var(--glass);font-size:14.500px;font-weight:600}.checks svg{color:#f59a3c;width:16px}
+.win{overflow:hidden;border-radius:14px;background:#eef2f9;border:1px solid #d9e2f0;box-shadow:0 30px 60px -22px rgba(6,20,48,.45)}
+.win>p{display:flex;align-items:center;gap:7px;padding:10px 14px}.win>p i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.win>p i+i{background:#f5bd4f}.win>p i+i+i{background:#61c98a}
+.win span{margin-inline-start:8px;padding:3px 12px;border-radius:7px;background:#fff;font:500 12px/1.5 "JetBrains Mono",monospace;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win img{width:100%}
+.scene{position:relative;max-width:1040px;margin:64px auto 0;padding:0 11%}
+.main{position:relative;box-shadow:0 50px 90px -30px rgba(6,20,48,.75);text-align:start}.main>p{padding:15px 18px}
+.ghost1,.ghost2{position:absolute;height:120px;border-radius:14px;background:#cfd9ea;opacity:.35;inset-inline:20%;top:-44px}.ghost2{inset-inline:15%;top:-22px;opacity:.6}
+.float{position:absolute;top:38px;width:188px;padding:14px 16px;border-radius:16px;background:#fff;color:var(--ink);text-align:start;box-shadow:0 0 0 5px rgba(255,255,255,.14),0 24px 44px -14px rgba(6,20,48,.6)}.f0{left:1%}.f1{right:1%;top:12px}
+.float small{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.float svg{color:var(--hot)}.float b{display:block;font-size:27px;line-height:1.3;color:var(--navy)}.f1 b{color:#c96400}.float span{font-size:13px;color:var(--soft)}
+
+.strip{padding:84px 0 40px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.legend b{display:inline-flex;align-items:center;gap:10px;font-size:18px;color:var(--navy)}.legend b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px #fbe3c8}.legend li+li b::before{background:var(--blue);box-shadow:0 0 0 4px #d3e0f7}.legend li+li+li b::before{background:#1c8a4b;box-shadow:0 0 0 4px #d0ecdc}.legend span{display:block;color:var(--soft);font-size:15px}
+.marq{display:flex;overflow:hidden;margin:44px 0 52px;padding-block:6px;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.marq ul{display:flex;flex:none;gap:14px;padding-inline-end:14px;animation:run 46s linear infinite}.marq:hover ul{animation-play-state:paused}
+.marq li{padding:9px 20px;border:1px solid var(--line);border-radius:99px;background:#fff;box-shadow:0 3px 8px rgba(12,47,112,.07);color:var(--soft);font-size:15px;white-space:nowrap}.marq b{color:var(--navy)}.marq li::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:10px;border-radius:50%;background:var(--hot);vertical-align:2px}
+@keyframes run{to{transform:translateX(-100%)}}[dir=rtl] .marq ul{animation-name:runr}@keyframes runr{to{transform:translateX(100%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:30px;color:#fff;background:radial-gradient(40% 70% at 82% 0,rgba(217,110,2,.32),transparent),linear-gradient(120deg,var(--night),#0c2f7c 75%,#113a90);box-shadow:0 40px 70px -34px rgba(6,20,48,.7)}
+.stats>div{padding:42px 30px 38px}.stats>div+div{border-inline-start:1px solid rgba(255,255,255,.1)}.num{font:800 66px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em}.stats p{margin-top:14px;color:var(--pale);font-weight:500}
+.stats .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:3px 10px;border-radius:7px;background:rgba(255,255,255,.11);font-size:13px;font-weight:600;color:#fff}.once b{color:#ffc184}
+
+.tabs{display:flex;width:fit-content;max-width:100%;margin:0 auto 56px;padding:6px;border:1px solid var(--line);border-radius:99px;background:#f0f4fa;overflow-x:auto}.tabs button{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 24px;border:0;border-radius:99px;background:none;color:var(--mid);font-size:15.500px;font-weight:700;white-space:nowrap}.tabs [aria-selected=true]{background:var(--navy);color:#fff;box-shadow:0 12px 24px -12px rgba(12,47,112,.7)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}.panel h3{font-size:clamp(25px,2.500vw,31px)}.panel h3+p{margin:14px 0 22px;font-size:17px;line-height:1.7;color:var(--soft)}
+.ticks li,.no li{display:flex;gap:12px;padding-block:6px;font-weight:600;font-size:15.500px;line-height:1.45}.ticks svg{width:22px;height:22px;padding:4px;border-radius:50%;background:#dcebfb;color:var(--blue);stroke-width:3}
+.no li::before{content:"";flex:none;width:12px;height:2.500px;margin:10px 5px 0;border-radius:2px;background:#8592a8}
+.cred{width:fit-content;max-width:100%;margin:20px 0;padding:10px 16px;border:1px solid #d5e1f3;border-radius:12px;background:var(--tint);font-size:14.500px;color:var(--soft)}.cred bdi,.last dd{font:700 14px "JetBrains Mono",monospace;color:var(--navy);user-select:all;overflow-wrap:anywhere}.panel .small{margin-top:20px}
+.grid{padding:clamp(18px,3vw,36px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(#dfe8f6 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#dfe8f6 1px,transparent 1px) 0 0/44px 44px,#f0f5fc}
+.panel .grid{padding-bottom:0;height:430px;overflow:hidden;position:relative}.panel .win{width:80%}.panel .over{position:absolute;width:62%;inset-inline-end:4%;bottom:26px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{display:flex;flex-direction:column;align-items:flex-start;padding:34px 32px;border:1px solid var(--line);border-radius:22px;background:#fff}.card h3{margin:24px 0 10px}.card>p{color:var(--soft)}
+.ico{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:15px;background:#e0ebf8;color:var(--blue)}.ico .i{width:24px;height:24px}.ico.warm{background:#fdeeda;color:var(--hot)}
+.dotsl{width:100%;margin:20px 0 22px;padding-top:18px;border-top:1px dashed var(--line)}.dotsl li{position:relative;padding:5px 0 5px;padding-inline-start:17px;font-size:15px;line-height:1.45;color:var(--mid);font-weight:500}.dotsl li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--hot)}
+.card .btn{margin-top:auto}.dark{background:linear-gradient(160deg,var(--navy),var(--night));color:#fff;border:0}.dark>p,.dark .dotsl li{color:var(--pale)}.dark .ico{background:rgba(255,255,255,.14);color:#fff}.dark .dotsl{border-color:rgba(255,255,255,.2)}.dark .line{color:#fff;border-color:rgba(255,255,255,.35)}.dark .line:hover{background:var(--glass)}
+.mods{margin-top:52px;padding:36px 32px 14px;border:1px solid var(--line);border-radius:22px;background:#fff}.mods h3{font-size:27px;color:var(--ink)}.mods .lead{margin-top:10px;font-size:16px}
+.mod{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px 20px;padding-block:20px;border-top:1px dashed var(--line)}.mod h4{padding-top:8px;font-size:14px;color:#b95c00}.mod h4 small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--soft);overflow-wrap:anywhere}.mod p{display:flex;flex-wrap:wrap;gap:10px}.mod a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 15px;border:1px solid var(--edge);border-radius:99px;background:var(--tint);color:var(--navy);font-size:14.500px;font-weight:600;text-decoration:none}.mod a:hover{background:var(--navy);color:#fff}.mod .i{width:14px;opacity:.6}
+
+.tour{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;padding:clamp(14px,2.200vw,28px);border:1px solid var(--line);border-radius:30px;background:var(--tint)}
+.step{--c:#1d50af;margin-bottom:9px;border:1px solid color-mix(in srgb,var(--c) 18%,transparent);border-radius:18px;background:color-mix(in srgb,var(--c) 8%,#fff)}.step:nth-child(2){--c:#0b78c9}.step:nth-child(3){--c:#b95c00}.step:nth-child(4){--c:#7447c8}.step:nth-child(5){--c:#1c8a4b}
+.step button{display:flex;gap:16px;width:100%;padding:18px 22px;border:0;background:none;text-align:start;color:var(--ink);font-weight:800;font-size:18px;line-height:1.3;letter-spacing:-.02em;border-radius:18px}.step small{display:block;margin-bottom:3px;font-size:12.500px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+.no{flex:none}.step .no{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c);font:700 13px "JetBrains Mono",monospace}
+.more{display:none;padding:0 22px 20px;padding-inline-start:76px;color:var(--soft)}.on .more{display:block}.on{background:#fff;box-shadow:0 18px 34px -18px color-mix(in srgb,var(--c) 60%,transparent)}.on .no{background:var(--c);color:#fff}
+.bar{display:none;height:3px;margin-top:16px;border-radius:3px;background:var(--c);transform-origin:left}[dir=rtl] .bar{transform-origin:right}.auto .bar{display:block}.auto.seen .on .bar{animation:fill 6s linear}.auto:hover .bar{animation-play-state:paused!important}@keyframes fill{from{transform:scaleX(0)}}
+.tour .grid{display:grid;align-items:center;min-height:440px}
+
+.night{color:#fff;background:radial-gradient(50% 34% at 50% 0,#12398a,transparent),radial-gradient(40% 24% at 0 100%,rgba(217,110,2,.2),transparent),radial-gradient(40% 24% at 100% 100%,rgba(28,138,75,.25),transparent),var(--night)}.night h2{color:#fff}.night .eye{color:#f59a3c}.night :is(.lead,article>p,.flow p){color:var(--pale)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}.pair article,.flow{padding:clamp(24px,3vw,42px);border:1px solid rgba(255,255,255,.12);border-radius:26px;background:rgba(255,255,255,.06);overflow:hidden}.pair h3{font-size:25px}.pair h3+p{margin:12px 0 18px}.pair .go{margin:22px 0 14px}.night .ticks svg{background:rgba(245,154,60,.2);color:#ffb566}
+.msgs{display:grid;gap:14px;margin-top:24px}.msgs li{max-width:94%;padding:15px 18px;border-radius:18px 18px 18px 5px;background:#fff;color:var(--ink);font-size:15px;line-height:1.55}.msgs li:nth-child(2){justify-self:end;border-radius:18px 18px 5px 18px;background:#dff3e4}.msgs b{display:block;margin-bottom:3px;font-size:13px;color:#b95c00}
+.flow{margin-top:22px}.flow h3{font-size:19px}.flow ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}.flow li{display:flex;gap:16px}.flow p{margin-top:5px;font-size:15px}.night .ico{background:#0f2b66;color:#8fc4ff}
+.shot{margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 44px -18px rgba(0,0,0,.55)}
+
+.brand{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}.brand h2{font-size:clamp(29px,3vw,39px)}.brand .head{margin-bottom:28px}
+.sws li{display:flex;align-items:center;gap:15px;padding:12px;border:1px solid var(--line);border-radius:16px;margin-top:11px}.sws i{width:46px;height:46px;border-radius:12px}.sws p{font-size:14.500px;color:var(--soft)}.sws bdi{margin-inline-start:auto;font:700 13.500px "JetBrains Mono",monospace;color:var(--mid)}
+.slab{padding:44px 40px 60px 0;padding-inline:0 40px;border-radius:30px;background:linear-gradient(150deg,var(--navy),var(--blue))}.slab .win{margin-inline:-34px 0}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.roles li{display:flex;flex-direction:column;padding:28px 26px;border:1px solid var(--line);border-radius:20px;background:#fff}.roles h3{margin:20px 0 8px;font-size:19px}.roles p{color:var(--soft);font-size:15px}.roles .tag{width:fit-content;margin-top:auto;padding:5px 12px;border-radius:8px;background:#e6eefa;color:var(--navy);font-size:13.500px;font-weight:700}.roles p:not(.tag){margin-bottom:18px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:24px clamp(32px,6vw,90px)}.stack h2{font-size:clamp(29px,3.300vw,43px)}.stack dl{border:1px solid var(--line);border-radius:22px;padding:10px 28px}.stack dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 22px;padding-block:15px}.stack dl div+div{border-top:1px solid var(--line)}.stack dt{font-weight:700;color:var(--navy)}.stack dd{color:var(--mid)}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}.offer article,.padbox{padding:34px 32px;border:1px solid var(--line);border-radius:22px;background:#fff}.offer h3{margin-bottom:16px}.deal{color:#fff;background:linear-gradient(160deg,var(--navy),var(--night))!important}.deal p{margin-top:14px;color:var(--pale)}.deal .btn{margin-top:22px}
+mark{background:#ffe07a;color:var(--ink);padding:2px 7px;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.padbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:20px 48px;align-items:center;margin-top:22px}.padbox p{margin-top:8px;color:var(--soft)}
+.pad{display:block;width:100%;height:auto;aspect-ratio:10/3;border:1px dashed #8fa3c4;border-bottom:3px solid var(--navy);border-radius:10px 10px 0 0;touch-action:none;cursor:crosshair;background:var(--tint)}
+.under{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px;margin-top:6px}.under button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);text-decoration:underline}
+
+.last{padding-top:0}.cta{display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr);gap:40px clamp(32px,6vw,90px);align-items:center;padding:clamp(28px,5vw,66px);border-radius:32px;color:#fff;background:radial-gradient(40% 70% at 78% 100%,rgba(217,110,2,.42),transparent),linear-gradient(130deg,var(--night),var(--navy) 50%,var(--blue));box-shadow:0 44px 70px -34px rgba(6,20,48,.75)}.cta h2{color:#fff}.cta p{margin-top:16px;color:var(--pale);font-size:17px}.cta .go{margin-top:24px}
+.cta dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.cta dl div{padding:12px 18px;border:1px solid var(--rim);border-radius:12px;background:var(--glass)}.cta dt{font-size:13px;font-weight:700;color:#ffb566}.last dd{color:#fff}
+.wa{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff}.wa svg{fill:currentColor;stroke:none}.gm{background:#fff}
+footer{padding-block:44px;border-bottom:0!important}footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}footer .me{color:var(--navy)}footer .links a{color:var(--soft)}footer .links a:hover{background:#e6eefa;color:var(--navy)}footer small{margin-inline-start:auto;padding-inline-end:60px;font-size:14px;color:var(--soft)}
+.top{position:fixed;z-index:15;inset-inline-end:22px;bottom:22px;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#c96400;color:#fff;box-shadow:0 16px 34px -10px rgba(217,110,2,.7);opacity:0;visibility:hidden}
+@supports (animation-timeline:scroll()){.top{animation:show linear both;animation-timeline:scroll();animation-range:500px 800px}@keyframes show{to{opacity:1;visibility:visible}}}
+@supports not (animation-timeline:scroll()){.top{opacity:1;visibility:visible}}
+
+.asks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:start}.asks .head{grid-column:1/-1;margin-bottom:8px}
+.chat{display:flex;flex-direction:column;height:500px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 30px 60px -34px rgba(6,20,48,.45);scroll-margin-top:100px}
+.chat>div:first-child{display:flex;align-items:center;gap:12px;padding:16px 20px;color:#fff;background:linear-gradient(120deg,var(--night),var(--navy))}.chat>div img{width:42px;height:42px;padding:4px;border-radius:50%;background:#0f2744;border:1px solid rgba(255,255,255,.2)}.chat>div b{display:block;font-size:17px;line-height:1.3}.chat>div small{font-size:13.500px;color:var(--pale)}
+.log{flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px;overflow-y:auto;overscroll-behavior:contain;background:var(--tint)}
+.log p{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15.500px;line-height:1.55;overflow-wrap:anywhere}.log .a{align-self:flex-start;border:1px solid var(--line);border-end-start-radius:5px;background:#fff}.log .q{align-self:flex-end;border-end-end-radius:5px;background:var(--navy);color:#fff;font-weight:600}
+.log .new{animation:say .25s ease-out}@keyframes say{from{opacity:0;transform:translateY(8px)}}
+.log .dots3{display:flex;gap:5px;padding:18px 16px}.dots3 i{width:7px;height:7px;border-radius:50%;background:#8592a8;animation:dot 1s infinite}.dots3 i+i{animation-delay:.15s}.dots3 i+i+i{animation-delay:.3s}@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+.chat>.more1{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line);font-size:14.500px;font-weight:600;color:var(--mid)}.more1 span{margin-inline-end:auto}.more1 .wa{width:44px;height:44px}.more1 .gm{border:1px solid var(--line)}
+.picks{display:grid;gap:10px}.picks button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:14px 20px;border:1px solid var(--edge);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;font-size:16.500px;line-height:1.35;text-align:start;transition:background .15s,border-color .15s}.picks button:hover{border-color:var(--blue);background:var(--tint)}.picks .i{color:var(--blue)}
+.picks [aria-pressed=true]{border-color:var(--navy);background:#e6eefa;color:var(--navy)}
+
+@media(max-width:1180px){header .links{display:none}}
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(3){border-inline-start:0}.stats>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.cards,.roles{grid-template-columns:1fr 1fr}.offer{grid-template-columns:1fr 1fr}.deal{grid-row:1;grid-column:1/-1}.scene{padding-inline:6%}.float{display:none}}
+@media(max-width:860px){.panel,.tour,.pair,.brand,.stack,.cta,.padbox,.asks{grid-template-columns:minmax(0,1fr)}.tour .grid{min-height:0;order:-1}.panel .grid{height:auto;padding-bottom:26px}.panel .over{position:relative;inset:auto;width:78%;margin:-14% 0 0;margin-inline-start:auto}.flow ol{grid-template-columns:minmax(0,1fr)}.slab{padding:24px}.slab .win{margin:0}.chat{height:420px}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}nav{flex-wrap:wrap;gap:10px;padding-block:10px;min-height:0}.me small{display:none}.acts{display:contents}.sw{margin-inline-start:auto;order:1}nav .btn{order:2;flex:1 1 40%;padding-inline:10px;justify-content:center}html{scroll-padding-top:124px}.sub{font-size:16.500px}.checks li{font-size:13.500px;padding:5px 12px}.scene{margin-top:46px;padding:0}.hero{padding-bottom:32px}.main>p{padding:8px 10px}.strip{padding-top:52px}.legend{grid-template-columns:minmax(0,1fr)}.stats>div{padding:26px 18px}.num{font-size:46px}.cards,.roles,.offer{grid-template-columns:minmax(0,1fr)}.tabs button{padding:8px 15px;font-size:14px}.tabs .i{display:none}.card,.mods,.offer article,.padbox{padding:26px 22px}.mod,.stack dl div{grid-template-columns:minmax(0,1fr)}.stack dl{padding-inline:20px}.more{padding-inline-start:22px}.big{padding-inline:28px}footer small{margin:0}.chat{scroll-margin-top:132px;height:400px}.picks button{padding:13px 16px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.marq{overflow-x:auto}.marq ul+ul{display:none}.top{opacity:1;visibility:visible}}
+
+/* Smaller gaps between sections */
+section{padding-block:clamp(36px,4.200vw,56px)}.last{padding-top:0}
+.head{margin-bottom:clamp(22px,2.600vw,34px)}.lead{margin-top:12px}.go.mid{margin:-6px 0 28px}
+.strip{padding:clamp(36px,3.500vw,44px) 0 12px}.marq{margin:26px 0 28px}.tabs{margin-bottom:34px}
+.mods,.padbox{margin-top:30px}footer{padding-block:28px}
+/* Wider spaces between words in headings */
+h1{word-spacing:.16em}h2{word-spacing:.12em}h3,h4,.step button,.me b{word-spacing:.06em}
+.step small{word-spacing:normal}:lang(ar):is(h1,h2,h3,h4,button,b){word-spacing:normal!important}
+:lang(bn):is(h1,h2){word-spacing:.05em}:lang(bn):is(h3,h4,button,b){word-spacing:normal}
+/* Home link back to portfolio */
+.home svg{display:none}@media(max-width:1180px){header .links{display:flex}header .links a:not(.home){display:none}}@media(max-width:780px){nav .me small{display:none}}@media(max-width:700px){nav{column-gap:10px}header .links .home{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff}.home svg{display:block;width:22px;height:22px}.home span{display:none}}@media(max-width:360px){nav{column-gap:2px}.me{gap:8px}.me b{font-size:17px}header .links .home{width:34px}}
+</style>
+</head>
+<body>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="site" lang="en" dir="ltr" id="en" data-title="BayCheck — car repair shop, photo DVI &amp; bay management">
+<header><nav class="wrap"><a class="me" href="#en"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>Car repair shop &amp; DVI</small></span></a><span class="links"><a class="home" href="https://abumusab-tech.github.io/#baycheck" aria-label="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><a href="#en-features">Features</a><a href="#en-tour">Screens</a><a href="#en-price">Price</a><a href="#en-questions">Questions</a></span><span class="acts"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=en"><i class="live"></i>Live demo</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=en"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Product tour</a><span class="sw" role="group" aria-label="Languages"><a href="#en" lang="en" aria-label="English" aria-current="true">EN</a><a href="#ar" lang="ar" aria-label="العربية">ع</a><a href="#bn" lang="bn" aria-label="বাংলা">বাং</a></span></span></nav></header>
+
+<section class="hero"><div class="wrap">
+<h1>Run your car repair shop from <em>one place</em>.</h1>
+<p class="sub">Inspect every vehicle with photos, send a one-link estimate for phone signature, assign bays and mechanics, track spare parts and collect payment. BayCheck runs on your own hosting, with no monthly per-bay fee.</p>
+<p class="go"><a class="btn hot big" href="#en-features">Explore features</a></p>
+<ul class="checks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full source code</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No monthly fee</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>English, Arabic &amp; Bangla</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Phone DVI &amp; signature</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Docker ready</li>
+</ul>
+<div class="scene">
+<div class="ghost1"></div><div class="ghost2"></div>
+<div class="win main"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · workshop bay board</span></p><img src="img/bays.jpg" width="1440" height="810" alt="BayCheck live workshop bay and lift board showing vehicles, mechanics and job stages"></div>
+<div class="float f0"><small>Photo DVI<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></small><b>16 pts</b><span>checked with damage photos</span></div>
+<div class="float f1"><small>Approval<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></small><b>1 link</b><span>item approval &amp; phone sign</span></div>
+</div>
+</div></section>
+
+<main>
+<section class="strip">
+<ul class="wrap legend">
+<li><b>16-point photo inspections</b><span>Show customers worn parts instead of arguing on the phone</span></li>
+<li><b>One-link phone approvals</b><span>Approve or decline each line and sign with a finger</span></li>
+<li><b>Row-locked parts stock</b><span>Deducted on the job, returned automatically if declined</span></li>
+</ul>
+<div class="marq">
+<ul><li><b>Laravel 13</b> on PHP 8.3</li><li><b>MySQL 8</b> &amp; MariaDB 10.6</li><li><b>Blade</b> &amp; Tailwind CSS 4</li><li><b>Vite 8</b> &amp; plain JavaScript</li><li><b>29 tests</b> (234 assertions)</li><li><b>Stripe &amp; SSLCOMMERZ</b> + bKash</li><li><b>OpenAI &amp; Anthropic</b> repair summaries</li><li><b>No cron</b> no worker, no terminal</li><li><b>Docker</b> Compose included</li></ul>
+<ul aria-hidden="true"><li><b>Laravel 13</b> on PHP 8.3</li><li><b>MySQL 8</b> &amp; MariaDB 10.6</li><li><b>Blade</b> &amp; Tailwind CSS 4</li><li><b>Vite 8</b> &amp; plain JavaScript</li><li><b>29 tests</b> (234 assertions)</li><li><b>Stripe &amp; SSLCOMMERZ</b> + bKash</li><li><b>OpenAI &amp; Anthropic</b> repair summaries</li><li><b>No cron</b> no worker, no terminal</li><li><b>Docker</b> Compose included</li></ul>
+</div>
+<div class="wrap"><div class="stats">
+<div><b class="num">4</b><p>User roles, each with clear limits</p><p class="chips"><span>Customer</span><span>Mechanic</span><span>Advisor</span><span>Admin</span></p></div>
+<div><b class="num">16</b><p>Digital Vehicle Inspection points with photos</p><p class="chips"><span>Good</span><span>Attention</span><span>Urgent</span><span>N/A</span></p></div>
+<div><b class="num">3</b><p>Languages, with full Arabic RTL</p><p class="chips"><span lang="en">English</span><span lang="ar">العربية</span><span lang="bn">বাংলা</span></p></div>
+<div><b class="num">0</b><p>Monthly fees and fees per bay</p><p class="once"><b>$69</b> one payment</p></div>
+</div></div>
+</section>
+
+<section><div class="wrap">
+<div class="head mid"><p class="eye">One workshop, four roles</p><h2>Everyone sees their own part of the repair</h2><p class="lead">Advisors, mechanics, customers and shop owners work on the same job card, so nobody has to chase updates by phone.</p></div>
+<div class="tabs" role="tablist" aria-label="One workshop, four roles">
+<button type="button" role="tab" id="en-t0" aria-controls="en-p0" aria-selected="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/></svg>Service Advisor</button>
+<button type="button" role="tab" id="en-t1" aria-controls="en-p1" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg>Mechanic</button>
+<button type="button" role="tab" id="en-t2" aria-controls="en-p2" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></svg>Customer</button>
+<button type="button" role="tab" id="en-t3" aria-controls="en-p3" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Shop Admin</button>
+</div>
+
+<div class="panel" role="tabpanel" id="en-p0" aria-labelledby="en-t0">
+<div><p class="eye blue">Service Advisor</p><h3>Check in cars, build estimates and get fast yeses</h3><p>Check online bookings straight into a job card, assign a bay and mechanic, draft a plain-language AI summary and send the approval link on WhatsApp.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>10 clear job stages from Received to Delivered</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One-click WhatsApp share for approvals, invoices and reminders</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Optional OpenAI or Anthropic summary of mechanic notes</span></li>
+</ul>
+<p class="cred">Sign in as <bdi>advisor@baycheck.example</bdi><br>Password <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · workshop overview</span></p><img src="img/overview.jpg" width="1440" height="810" alt="BayCheck workshop overview with KPI cards and active jobs" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · job card</span></p><img src="img/job.jpg" width="1440" height="810" alt="Job card with AI repair summary, WhatsApp share and estimate lines" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="en-p1" aria-labelledby="en-t1" hidden>
+<div><p class="eye blue">Mechanic</p><h3>Inspect with photos and log work hours</h3><p>Technicians open their assigned jobs on a phone or tablet, rate 16 inspection points with photos, start and stop work timers and move jobs through repair stages.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Traffic-light ratings: Good, Needs Attention, Urgent Safety, N/A</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Push inspection findings into the estimate with one click</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Automatic hourly or percentage commission tracking</span></li>
+</ul>
+<p class="cred">Sign in as <bdi>mechanic@baycheck.example</bdi><br>Password <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop/bays?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · 16-point DVI studio</span></p><img src="img/dvi.jpg" width="1440" height="810" alt="16-point Digital Vehicle Inspection studio with photo upload" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · bay board</span></p><img src="img/bays.jpg" width="1440" height="810" alt="Workshop bay board with four lifts and bays" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="en-p2" aria-labelledby="en-t2" hidden>
+<div><p class="eye blue">Customer</p><h3>Book online, see photos and sign on a phone</h3><p>Car owners book without an account, track repairs with a code, review inspection photos from a private link, approve only what they want and pay online or at pickup.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No login needed to approve an estimate or track a car</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Declined parts return to workshop stock automatically</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Customer Garage Portal keeps vehicle history and invoices</span></li>
+</ul>
+<p class="cred">Sign in as <bdi>customer@baycheck.example</bdi> · Password <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=en">Open sample approval<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · customer DVI approval</span></p><img src="img/approval.jpg" width="1440" height="810" alt="Customer estimate approval page with inspection photo and AI summary" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · public home &amp; tracker</span></p><img src="img/home.jpg" width="1440" height="810" alt="Public workshop home page with repair tracker and services" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="en-p3" aria-labelledby="en-t3" hidden>
+<div><p class="eye blue">Shop Admin</p><h3>Parts stock, invoices, staff rates and settings</h3><p>Keep parts counts accurate with row-locked transactions, track low-stock alerts, collect Cash, Card, bKash, Stripe or SSLCOMMERZ payments and read mechanic commission reports.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full stock movement log with shelf locations and reorder levels</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Partial payments, printable invoices and online payment links</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Encrypted storage for payment, AI and mail keys</span></li>
+</ul>
+<p class="cred">Sign in as <bdi>admin@baycheck.example</bdi><br>Password <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop/inventory?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · spare parts &amp; services</span></p><img src="img/inventory.jpg" width="1440" height="810" alt="Spare parts inventory with shelf locations and low-stock badges" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · invoice &amp; pay link</span></p><img src="img/invoice.jpg" width="1440" height="810" alt="Workshop invoice with online payment link and payment recording" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section id="en-features" class="tint"><div class="wrap">
+<div class="head"><p class="eye">What’s inside</p><h2>From drop-off to paid pickup</h2><p class="lead">Every feature below is built, tested and running in the live demo.</p></div>
+<div class="cards">
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><h3>Live bay &amp; lift board</h3><p>See every lift and bay at a glance.</p><ul class="dotsl"><li><span>Which car and mechanic occupy each bay</span></li><li><span>Advance jobs across 10 clear stages</span></li><li><span>Assign waiting vehicles in one click</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/bays?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+
+<article class="card dark"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>16-point photo DVI</h3><p>Build trust with clear photo evidence.</p><ul class="dotsl"><li><span>Brakes, tires, fluids, battery, belts &amp; more</span></li><li><span>Attach photos from a phone or tablet</span></li><li><span>One-click push from finding to estimate</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span><h3>One-link phone approval</h3><p>No more endless phone tag.</p><ul class="dotsl"><li><span>Private 40-char link shared via WhatsApp</span></li><li><span>Approve or decline each line item</span></li><li><span>Touch signature pad saved to the job card</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><h3>Row-locked parts stock</h3><p>Stop losing track of spare parts.</p><ul class="dotsl"><li><span>Atomic stock deduction on job assignment</span></li><li><span>Automatic return on removal or decline</span></li><li><span>Shelf locations, SKUs &amp; low-stock alerts</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/inventory?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01"/></svg></span><h3>Invoicing &amp; payments</h3><p>Get paid at the desk or online.</p><ul class="dotsl"><li><span>Cash, Card, Bank Transfer &amp; bKash</span></li><li><span>Optional Stripe Checkout &amp; SSLCOMMERZ</span></li><li><span>Partial payments &amp; printable receipts</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/pay/demo-pay-invoice-0002-token-2027?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span><h3>Booking, timers &amp; AI</h3><p>Everything else a busy garage needs.</p><ul class="dotsl"><li><span>Online booking &amp; public repair tracker</span></li><li><span>Mechanic timers, commissions &amp; reminders</span></li><li><span>Optional OpenAI or Anthropic summaries</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/book?lang=en">View in demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+</div>
+
+<div class="mods">
+<div class="head low"><p class="eye">One click away</p><h3>Open any screen of the live demo</h3><p class="lead">Public pages open directly. For staff or customer portal screens, sign in with one of the sample accounts below.</p></div>
+<p class="cred">Password for all sample accounts: <bdi>BayCheck!2027</bdi></p>
+<div class="mod"><h4>Open to all</h4><p><a target="_blank" rel="noopener" href="https://baycheck.site.je/?lang=en">Home page<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/book?lang=en">Book service<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/track?code=TRK-COROLLA1&amp;lang=en">Track TRK-COROLLA1<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=en">Sample photo DVI approval<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/pay/demo-pay-invoice-0002-token-2027?lang=en">Sample payment page<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></p></div>
+<div class="mod"><h4>Admin &amp; Advisor<small dir="ltr">admin@baycheck.example<br>advisor@baycheck.example</small></h4><p><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop?lang=en">Overview<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/bays?lang=en">Bay board<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/jobs?lang=en">Job cards<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/appointments?lang=en">Appointments<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/inventory?lang=en">Parts &amp; services<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/invoices?lang=en">Invoices<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/reminders?lang=en">Reminders<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/reports?lang=en">Reports<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></p></div>
+<div class="mod"><h4>Mechanic &amp; Customer<small dir="ltr">mechanic@baycheck.example<br>customer@baycheck.example</small></h4><p><a target="_blank" rel="noopener" href="https://baycheck.site.je/workshop/jobs?lang=en">Mechanic jobs<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><a target="_blank" rel="noopener" href="https://baycheck.site.je/my?lang=en">Customer garage portal<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></p></div>
+</div>
+</div></section>
+
+<section id="en-tour"><div class="wrap">
+<div class="head mid"><p class="eye">Product tour</p><h2>See the actual screens</h2><p class="lead">Every screenshot comes from the running app with its sample workshop data. Play the full tour to walk through the whole flow.</p></div>
+<p class="go mid"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?tour=1&amp;lang=en"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Play the full tour</a></p>
+<div class="tour">
+<div>
+<div class="step on"><button type="button" aria-expanded="true"><b class="no">01</b><span><small>Book &amp; Track</small>Online service booking and public tracker</span></button><div class="more"><p>Customers pick a service and drop-off slot with no account, and check progress with a tracking code.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">02</b><span><small>Inspect</small>16-point Digital Vehicle Inspection with photos</span></button><div class="more"><p>Mechanics upload photos of worn brakes or leaks and push urgent items into the estimate in one click.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">03</b><span><small>Approve</small>One-link customer review and phone signature</span></button><div class="more"><p>Share the link on WhatsApp. Customers read the plain-language summary, approve each line and sign.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">04</b><span><small>Repair</small>Live bay board, timers and parts stock</span></button><div class="more"><p>See every bay and lift, deduct parts safely with row locks and track mechanic hours and commissions.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">05</b><span><small>Bill</small>Itemized invoices and online payment links</span></button><div class="more"><p>Record Cash, Card, Bank Transfer or bKash, or send a Stripe / SSLCOMMERZ payment link.</p><i class="bar"></i></div></div>
+</div>
+<div class="grid">
+<div class="view"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · public booking &amp; tracker</span></p><img src="img/home.jpg" width="1440" height="810" alt="BayCheck public home page with repair tracker and popular services" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · 16-point DVI studio</span></p><img src="img/dvi.jpg" width="1440" height="810" alt="16-point DVI studio with urgent brake pads photo and add to estimate button" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · customer approval</span></p><img src="img/approval.jpg" width="1440" height="810" alt="Customer DVI approval screen with plain-language summary and brake photo" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · job card &amp; timers</span></p><img src="img/job.jpg" width="1440" height="810" alt="Job card with AI summary, WhatsApp button, estimate items and mechanic timer" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · invoice &amp; payments</span></p><img src="img/invoice.jpg" width="1440" height="810" alt="Invoice screen with balance due, payment link and payment recording" loading="lazy"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="night"><div class="wrap">
+<div class="head"><p class="eye">Built for real workshops</p><h2>WhatsApp approvals in three languages</h2><p class="lead">Customers don’t install an app or remember a password. They tap your link on WhatsApp, see the inspection photos and sign.</p></div>
+<div class="pair">
+<article>
+<h3>See the problem, approve in seconds</h3>
+<p>Every approval link opens a clean mobile page showing the mechanic’s photos, an optional plain-language AI summary and individual approve/decline toggles.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Zero-API WhatsApp links — no monthly messaging bill</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Declined parts automatically return to stock</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full Arabic RTL and Bangla layouts built in</span></li>
+</ul>
+<div class="shot"><img src="img/approval.jpg" width="1440" height="810" alt="Customer inspection photo and plain-language summary on BayCheck" loading="lazy"></div>
+</article>
+<article>
+<h3>Clear updates in your customer’s language</h3>
+<p>Switch between English, Arabic (with full right-to-left layout) and Bangla in one click — on the public site, workshop dashboard and customer approval pages.</p>
+<ul class="msgs">
+<li lang="en" dir="ltr"><b>English · WhatsApp</b>Hi Omar, your 16-point safety inspection for your 2021 Toyota Corolla Altis is ready. Review photos &amp; approve here.</li>
+<li lang="ar" dir="rtl"><b>العربية · لوحة المسارات</b>مرحباً عمر، تقرير الفحص الرقمي من 16 نقطة لسيارتك جاهز. راجع الصور واعتمد التقدير من هاتفك.</li>
+<li lang="bn" dir="ltr"><b>বাংলা · সার্ভিস রিমাইন্ডার</b>হ্যালো ওমর, আপনার ২০২১ টয়োটা করোলা অল্টিসের ১৬-পয়েন্ট ফটো ইনস্পেকশন প্রস্তুত। লিংকে ক্লিক করে অনুমোদন দিন।</li>
+</ul>
+</article>
+</div>
+<div class="flow">
+<h3>How one repair flows through BayCheck</h3>
+<ol>
+<li><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><h4>1. Inspect with photos</h4><p>Mechanic checks 16 points on a phone and flags urgent safety items</p></div></li>
+<li><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></span><div><h4>2. Approve on phone</h4><p>Customer views photos, chooses items and signs from a WhatsApp link</p></div></li>
+<li><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><div><h4>3. Repair, bill &amp; remind</h4><p>Stock updates automatically, customer pays and gets the next oil reminder</p></div></li>
+</ol>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="brand">
+<div>
+<div class="head"><p class="eye">Three languages</p><h2>Built for local shops, ready in Arabic &amp; Bangla</h2><p class="lead">Change your shop name, tagline, currency, VAT rate, working hours, booking slots, WhatsApp number, payment gateways and AI key in the browser.</p></div>
+<ul class="sws">
+<li><i style="background:#0F2744"></i><div><b>Workshop Navy</b><p>Sidebar, headers and cards</p></div><bdi>#0F2744</bdi></li>
+<li><i style="background:#1D5FD6"></i><div><b>Action Blue</b><p>Primary workshop controls</p></div><bdi>#1D5FD6</bdi></li>
+<li><i style="background:#F97316"></i><div><b>Safety Orange</b><p>Approvals, alerts and CTAs</p></div><bdi>#F97316</bdi></li>
+</ul>
+</div>
+<div class="slab"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · العربية (RTL)</span></p><img src="img/arabic.jpg" width="1440" height="810" alt="BayCheck workshop bay board in Arabic right-to-left layout" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+<div class="head mid"><p class="eye">Who uses it</p><h2>Four roles, enforced on every route</h2></div>
+<ul class="roles">
+<li><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><h3>Customer</h3><p>Books online, approves estimates, tracks repairs and views own vehicles &amp; invoices.</p><p class="tag" dir="ltr">customer@</p></li>
+<li><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg></span><h3>Mechanic</h3><p>Works on assigned jobs, runs 16-point photo DVI and logs repair timers.</p><p class="tag" dir="ltr">mechanic@</p></li>
+<li><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/></svg></span><h3>Service Advisor</h3><p>Manages bookings, job cards, bays, parts, estimates, invoices and reminders.</p><p class="tag" dir="ltr">advisor@</p></li>
+<li><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Admin</h3><p>Manages staff, hourly/commission rates, workshop branding, payment and AI keys.</p><p class="tag" dir="ltr">admin@</p></li>
+</ul>
+</div></section>
+
+<section><div class="wrap stack">
+<div class="head"><p class="eye">Under the hood</p><h2>For developers</h2><p class="lead">A clean Laravel 13 codebase you can read, customize and host anywhere.</p></div>
+<dl>
+<div><dt>Built with</dt><dd>Laravel 13, PHP 8.3+, Blade, Tailwind CSS 4, Vite 8, plain JavaScript</dd></div>
+<div><dt>Database</dt><dd>MySQL 8 or MariaDB 10.6 (17 InnoDB tables with foreign keys and row-locked stock)</dd></div>
+<div><dt>Runs without</dt><dd>A terminal, cron jobs, a background queue worker or storage symlinks</dd></div>
+<div><dt>Security</dt><dd>Dual route + Gate authorization, strict nonce CSP, encrypted secrets, HMAC Stripe webhooks and server-side SSLCOMMERZ checks</dd></div>
+<div><dt>Tests &amp; audits</dt><dd>29 automated PHPUnit tests (234 assertions), Laravel Pint, 0 Composer &amp; npm advisories</dd></div>
+<div><dt>Included docs</dt><dd>Browser setup wizard, shared-hosting &amp; Docker Compose guides, SQL schema &amp; seed, architecture guide</dd></div>
+<div><dt>AI coding tools</dt><dd>Claude Code and Google Antigravity</dd></div>
+</dl>
+</div></section>
+
+<section id="en-price" class="tint"><div class="wrap">
+<div class="head mid"><p class="eye">The offer</p><h2>The offer, in writing</h2></div>
+<div class="offer">
+<article>
+<h3>What you get</h3>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full source code, ready for shared hosting, VPS or Docker</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Server-key-protected browser installer (no SSH needed)</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Optional realistic sample workshop data</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>English, Arabic (RTL) and Bangla included</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>29 automated tests, SQL files and setup guides</span></li>
+</ul>
+</article>
+<article class="deal">
+<h3>Price</h3>
+<b class="num">$69</b>
+<p>$69, paid once. No monthly subscription and no per-bay or per-mechanic fee. You host it on your own server and connect your own payment or AI keys if you want them.</p>
+<p>Seller’s page: <mark>in review on vibe96</mark></p>
+<a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=en">Open the live Demo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</article>
+<article>
+<h3>What it does not do</h3>
+<ul class="no">
+<li><span>Multi-branch SaaS billing for separate shops</span></li>
+<li><span>Car dealership sales or financing</span></li>
+<li><span>Full double-entry accounting</span></li>
+<li><span>Native iOS / Android app store apps</span></li>
+<li><span>Live OEM parts-supplier APIs</span></li>
+</ul>
+</article>
+</div>
+<div class="padbox">
+<div><h3>Try the customer signature pad</h3><p>Draw with your finger or mouse, just like a customer approving a repair estimate on their phone. Nothing is sent or saved.</p></div>
+<div><canvas class="pad" width="1000" height="300" role="img" aria-label="Try the customer signature pad"></canvas><p class="under"><button type="button">Clear</button><span aria-live="polite" data-ok="Signature captured — just like the customer approval screen."></span></p></div>
+</div>
+</div></section>
+
+<section id="en-questions"><div class="wrap asks">
+<div class="head"><h2>Questions</h2></div>
+<div class="chat">
+<div><img src="img/logo.svg" alt=""><p><b>BayCheck</b><small>Questions and ready answers</small></p></div>
+<div class="log" role="log" tabindex="0" aria-label="Questions and ready answers"><p class="a">Hello! What would you like to know about BayCheck? Pick a question and the answer will appear here.</p></div>
+<div class="more1"><span>Another question? Ask me.</span><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" title="Message me on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="Send me an email" title="Send me an email"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a></div>
+</div>
+<div class="picks">
+<button type="button" aria-pressed="false" data-answer="Yes. BayCheck was built for ordinary cPanel or DirectAdmin shared hosting with PHP 8.3+ and MySQL 8 or MariaDB 10.6. It needs no terminal, cron job, queue worker or symlinks."><span>Will it run on simple shared hosting?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="No. WhatsApp sharing uses direct wa.me links with the message already filled in, so there is no paid WhatsApp Business API account or per-message fee."><span>Do I need a paid WhatsApp API?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="No. Inspections, approvals, bays, parts stock and invoicing all work without one. You only add an OpenAI or Anthropic key if you want AI to draft customer repair summaries, and you can set a daily limit."><span>Do I need an AI API key?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="Cash, Card, Bank Transfer and bKash work out of the box at the desk. For online payment links, you can turn on Stripe Checkout (international) or SSLCOMMERZ (Bangladesh) with your own keys, or try Practice Mode first."><span>Which payment methods are supported?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="The declined items are marked declined on the job card, any reserved spare parts are automatically returned to inventory, and only the approved items stay billable on the invoice."><span>What happens if a customer declines part of an estimate?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="No. Each installation includes a single-site licence for one workshop, and every file stays on your own server with no recurring licence check."><span>Are there monthly fees per bay or mechanic?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+</div>
+</div></section>
+
+<section id="en-demo" class="last"><div class="wrap"><div class="cta">
+<div><h2>Try the demo, then make it yours</h2><p>Four sample accounts are ready — Admin, Advisor, Mechanic and Customer. Everything in the demo is sample data in Practice Mode.</p>
+<dl><div><dt>Admin email</dt><dd dir="ltr">admin@baycheck.example</dd></div><div><dt>Password</dt><dd dir="ltr">BayCheck!2027</dd></div></dl>
+<p class="go"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=en">Open the live Demo</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=en"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Product tour</a></p></div>
+<div><h3>Ask me before you buy</h3><p>I’m Abdullah, and I built BayCheck. Send me your question.</p><p class="go"><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" title="Message me on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="Send me an email" title="Send me an email"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a><a class="btn ghost" href="https://abumusab-tech.github.io">See my other products</a></p></div>
+</div></div></section>
+</main>
+
+<footer class="tint"><div class="wrap"><a class="me" href="#en"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>Car repair shop &amp; DVI</small></span></a><span class="links"><a href="#en-features">Features</a><a href="#en-tour">Screens</a><a href="#en-price">Price</a><a href="#en-questions">Questions</a></span><small>People, vehicles and invoices in the screenshots are sample data.</small></div></footer>
+<a class="top" href="#en" aria-label="Back to top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</div>
+
+<!-- ==================== ARABIC (RTL) ==================== -->
+<div class="site" lang="ar" dir="rtl" id="ar" data-title="BayCheck — إدارة ورشة صيانة السيارات والفحص الرقمي" hidden>
+<header><nav class="wrap"><a class="me" href="#ar"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>إدارة ورشة السيارات والفحص الرقمي</small></span></a><span class="links"><a class="home" href="https://abumusab-tech.github.io/#baycheck" aria-label="الرئيسية"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></a><a href="#ar-features">المزايا</a><a href="#ar-tour">الشاشات</a><a href="#ar-price">السعر</a><a href="#ar-questions">الأسئلة</a></span><span class="acts"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=ar"><i class="live"></i>النسخة التجريبية</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=ar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>جولة في المنتج</a><span class="sw" role="group" aria-label="اللغات"><a href="#en" lang="en" aria-label="English">EN</a><a href="#ar" lang="ar" aria-label="العربية" aria-current="true">ع</a><a href="#bn" lang="bn" aria-label="বাংলা">বাং</a></span></span></nav></header>
+
+<section class="hero"><div class="wrap">
+<h1>أدر ورشة صيانة السيارات من <em>مكان واحد</em>.</h1>
+<p class="sub">افحص كل سيارة بالصور، وأرسل رابطًا واحدًا للعميل للاعتماد والتوقيع من هاتفه، وتابع المسارات والرافعات ومخزون قطع الغيار والفواتير على استضافتك الخاصة دون اشتراك شهري.</p>
+<p class="go"><a class="btn hot big" href="#ar-features">اكتشف المزايا</a></p>
+<ul class="checks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>الشيفرة المصدرية كاملة</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>دون رسوم شهرية</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>العربية (RTL) والإنجليزية والبنغالية</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>فحص بالصور وتوقيع على الهاتف</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>جاهز لـ Docker</li>
+</ul>
+<div class="scene">
+<div class="ghost1"></div><div class="ghost2"></div>
+<div class="win main"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · لوحة المسارات والرافعات</span></p><img src="img/arabic.jpg" width="1440" height="810" alt="لوحة المسارات والرافعات في BayCheck بالواجهة العربية الكاملة"></div>
+<div class="float f0"><small>الفحص الرقمي<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></small><b>16 نقطة</b><span>فحص بالصور والتقييم</span></div>
+<div class="float f1"><small>الاعتماد<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></small><b>رابط واحد</b><span>موافقة وتوقيع بالهاتف</span></div>
+</div>
+</div></section>
+
+<main>
+<section class="strip">
+<ul class="wrap legend">
+<li><b>فحص رقمي من 16 نقطة</b><span>أرِ العميل صور الأعطال بدل الشرح الطويل بالهاتف</span></li>
+<li><b>اعتماد فوري عبر رابط واحد</b><span>يوافق العميل على كل بند ويوقّع بإصبعه</span></li>
+<li><b>مخزون محمي بقفل الصفوف</b><span>يُخصم عند الإضافة ويعود تلقائياً عند الرفض</span></li>
+</ul>
+<div class="marq">
+<ul><li><b>Laravel 13</b> على PHP 8.3</li><li><b>MySQL 8</b> و MariaDB 10.6</li><li><b>Blade</b> و Tailwind CSS 4</li><li><b>Vite 8</b> و JavaScript خالص</li><li><b>29 اختباراً</b> تلقائياً</li><li><b>Stripe و SSLCOMMERZ</b> و bKash</li><li><b>OpenAI و Anthropic</b> لملخصات الأعطال</li><li><b>دون Cron</b> أو Worker أو Terminal</li></ul>
+<ul aria-hidden="true"><li><b>Laravel 13</b> على PHP 8.3</li><li><b>MySQL 8</b> و MariaDB 10.6</li><li><b>Blade</b> و Tailwind CSS 4</li><li><b>Vite 8</b> و JavaScript خالص</li><li><b>29 اختباراً</b> تلقائياً</li><li><b>Stripe و SSLCOMMERZ</b> و bKash</li><li><b>OpenAI و Anthropic</b> لملخصات الأعطال</li><li><b>دون Cron</b> أو Worker أو Terminal</li></ul>
+</div>
+<div class="wrap"><div class="stats">
+<div><b class="num">4</b><p>أدوار للمستخدمين بصلاحيات واضحة</p><p class="chips"><span>العميل</span><span>الفني</span><span>المستشار</span><span>المدير</span></p></div>
+<div><b class="num">16</b><p>نقطة فحص رقمي مع رفع الصور</p><p class="chips"><span>جيد</span><span>يحتاج متابعة</span><span>عاجل للسلامة</span></p></div>
+<div><b class="num">3</b><p>لغات مدمجة مع دعم كامل للغة العربية</p><p class="chips"><span lang="en">English</span><span lang="ar">العربية</span><span lang="bn">বাংলা</span></p></div>
+<div><b class="num">0</b><p>رسوم شهرية أو رسوم لكل مسار</p><p class="once"><b>$69</b> دفعة واحدة</p></div>
+</div></div>
+</section>
+
+<section><div class="wrap">
+<div class="head mid"><p class="eye">ورشة واحدة، أربعة أدوار</p><h2>كل شخص يرى الجزء الخاص به فقط</h2><p class="lead">المستشار والفني والعميل والمدير يعملون على بطاقة العمل نفسها، دون مكالمات متكررة للسؤال عن حالة السيارة.</p></div>
+<div class="tabs" role="tablist" aria-label="ورشة واحدة، أربعة أدوار">
+<button type="button" role="tab" id="ar-t0" aria-controls="ar-p0" aria-selected="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/></svg>مستشار الصيانة</button>
+<button type="button" role="tab" id="ar-t1" aria-controls="ar-p1" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg>الفني</button>
+<button type="button" role="tab" id="ar-t2" aria-controls="ar-p2" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></svg>العميل</button>
+<button type="button" role="tab" id="ar-t3" aria-controls="ar-p3" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>مدير الورشة</button>
+</div>
+
+<div class="panel" role="tabpanel" id="ar-p0" aria-labelledby="ar-t0">
+<div><p class="eye blue">مستشار الصيانة</p><h3>استقبل السيارات وأرسل التقديرات بسرعة</h3><p>حوّل الحجوزات إلى بطاقة عمل بضغطة واحدة، وعيّن الرافعة والفني، واكتب ملخصاً مبسطاً بالذكاء الاصطناعي وأرسل رابط الاعتماد عبر واتساب.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>10 مراحل واضحة من الاستلام حتى التسليم</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>مشاركة فورية عبر واتساب دون اشتراك API</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ملخص ذكاء اصطناعي اختياري بمفتاحك الخاص</span></li>
+</ul>
+<p class="cred">البريد <bdi>advisor@baycheck.example</bdi><br>كلمة المرور <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop?lang=ar">جرّب في النسخة التجريبية<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · overview</span></p><img src="img/overview.jpg" width="1440" height="810" alt="نظرة عامة على الورشة والمهام النشطة" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · job card</span></p><img src="img/job.jpg" width="1440" height="810" alt="بطاقة العمل مع الملخص ورابط واتساب" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="ar-p1" aria-labelledby="ar-t1" hidden>
+<div><p class="eye blue">الفني</p><h3>افحص بالصور وسجّل ساعات العمل</h3><p>يفتح الفني المهام المسندة إليه من الهاتف أو الجهاز اللوحي، ويقيّم 16 نقطة فحص بالصور، ويشغّل مؤقت العمل لحساب الساعات والعمولات.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تقييم بالألوان: جيد، يحتاج متابعة، عاجل للسلامة</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تحويل نتائج الفحص إلى عرض السعر بنقرة واحدة</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>حساب تلقائي لساعات العمل والعمولات</span></li>
+</ul>
+<p class="cred">البريد <bdi>mechanic@baycheck.example</bdi><br>كلمة المرور <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop/bays?lang=ar">جرّب في النسخة التجريبية<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · DVI studio</span></p><img src="img/dvi.jpg" width="1440" height="810" alt="شاشة الفحص الرقمي من 16 نقطة مع رفع الصور" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · العربية</span></p><img src="img/arabic.jpg" width="1440" height="810" alt="لوحة المسارات والرافعات بالعربية" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="ar-p2" aria-labelledby="ar-t2" hidden>
+<div><p class="eye blue">العميل</p><h3>احجز عبر الإنترنت ووقّع من هاتفك</h3><p>يحجز العميل دون إنشاء حساب، ويتتبع سيارته برمز خاص، ويشاهد صور الفحص ويوافق على البنود المطلوبة فقط ويوقّع من الهاتف.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>دون تسجيل دخول للاعتماد أو تتبع الإصلاح</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>القطع المرفوضة تعود للمخزون تلقائياً</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>بوابة خاصة للعميل بسجل الصيانة والفواتير</span></li>
+</ul>
+<p class="cred">البريد <bdi>customer@baycheck.example</bdi> · كلمة المرور <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=ar">افتح نموذج الاعتماد<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · customer approval</span></p><img src="img/approval.jpg" width="1440" height="810" alt="صفحة اعتماد التقدير وصور الفحص للعميل" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · home</span></p><img src="img/home.jpg" width="1440" height="810" alt="الصفحة العامة للورشة وتتبع الإصلاح" loading="lazy"></div></div>
+</div>
+
+<div class="panel" role="tabpanel" id="ar-p3" aria-labelledby="ar-t3" hidden>
+<div><p class="eye blue">مدير الورشة</p><h3>المخزون والفواتير والتقارير والإعدادات</h3><p>حافظ على دقة المخزون مع قفل المعاملات وتنبيهات النفاد، واستلم المدفوعات نقداً أو بالبطاقة أو bKash أو Stripe أو SSLCOMMERZ.</p>
+<ul class="ticks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>سجل كامل لحركة قطع الغيار ومواقع الأرفف</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>فواتير قابلة للطباعة ومدفوعات جزئية وروابط دفع</span></li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تشفير مفاتيح الدفع والذكاء الاصطناعي والبريد</span></li>
+</ul>
+<p class="cred">البريد <bdi>admin@baycheck.example</bdi><br>كلمة المرور <bdi>BayCheck!2027</bdi></p>
+<a target="_blank" rel="noopener" class="btn navy" href="https://baycheck.site.je/workshop/inventory?lang=ar">جرّب في النسخة التجريبية<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+</div>
+<div class="grid"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · inventory</span></p><img src="img/inventory.jpg" width="1440" height="810" alt="مخزون قطع الغيار والخدمات" loading="lazy"></div><div class="win over"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · invoice</span></p><img src="img/invoice.jpg" width="1440" height="810" alt="الفاتورة وتسجيل المدفوعات" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section id="ar-features" class="tint"><div class="wrap">
+<div class="head"><p class="eye">ماذا بالداخل</p><h2>من استلام السيارة حتى تسليم الفاتورة</h2><p class="lead">كل ميزة أدناه مبنية ومختبرة وتعمل في النسخة التجريبية.</p></div>
+<div class="cards">
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><h3>لوحة المسارات والرافعات</h3><p>رؤية فورية لكل رافعة ومسار.</p><ul class="dotsl"><li><span>معرفة السيارة والفني في كل مسار</span></li><li><span>تحديث حالة العمل عبر 10 مراحل</span></li><li><span>تعيين السيارات المنتظرة بنقرة واحدة</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/bays?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card dark"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>فحص رقمي بالصور (16 نقطة)</h3><p>ثقة أكبر مع العميل عبر صور حقيقية.</p><ul class="dotsl"><li><span>المكابح والإطارات والسوائل والبطارية</span></li><li><span>رفع الصور مباشرة من الهاتف أو التابلت</span></li><li><span>إضافة البنود للتقدير بنقرة واحدة</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span><h3>اعتماد وتوقيع برابط واحد</h3><p>موافقات أسرع دون مكالمات متكررة.</p><ul class="dotsl"><li><span>رابط خاص يُرسل عبر واتساب</span></li><li><span>موافقة أو رفض لكل بند على حدة</span></li><li><span>توقيع باللمس يُحفظ في بطاقة العمل</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><h3>مخزون قطع الغيار</h3><p>ضبط دقيق للكميات دون عجز.</p><ul class="dotsl"><li><span>خصم آمن بقفل الصفوف عند الإضافة</span></li><li><span>إرجاع تلقائي عند الحذف أو رفض العميل</span></li><li><span>مواقع الأرفف وتنبيهات انخفاض المخزون</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/inventory?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01"/></svg></span><h3>الفواتير والمدفوعات</h3><p>تحصيل في الورشة أو عبر الإنترنت.</p><ul class="dotsl"><li><span>نقداً وبطاقة وتحويل بنكي و bKash</span></li><li><span>Stripe و SSLCOMMERZ اختيارياً</span></li><li><span>مدفوعات جزئية وفواتير للطباعة</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/pay/demo-pay-invoice-0002-token-2027?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span><h3>الحجز والمؤقتات والذكاء الاصطناعي</h3><p>أدوات كاملة لإدارة اليوم في الورشة.</p><ul class="dotsl"><li><span>حجز مواعيد وتتبع عام للإصلاح</span></li><li><span>مؤقتات الفنيين وتقارير العمولات والتذكيرات</span></li><li><span>ملخصات ذكاء اصطناعي اختيارية للعميل</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/book?lang=ar">اعرض في التجربة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+</div>
+</div></section>
+
+<section id="ar-tour"><div class="wrap">
+<div class="head mid"><p class="eye">جولة في المنتج</p><h2>شاهد الشاشات الحقيقية</h2><p class="lead">كل صورة مأخوذة من التطبيق الفعلي ببيانات تجريبية.</p></div>
+<p class="go mid"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?tour=1&amp;lang=ar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>ابدأ الجولة الكاملة</a></p>
+<div class="tour">
+<div>
+<div class="step on"><button type="button" aria-expanded="true"><b class="no">01</b><span><small>الحجز والتتبع</small>حجز الموعد وتتبع حالة السيارة</span></button><div class="more"><p>يحجز العميل دون حساب ويتابع حالة سيارته برمز التتبع.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">02</b><span><small>الفحص</small>فحص رقمي من 16 نقطة مع الصور</span></button><div class="more"><p>يرفع الفني صور الأعطال ويحوّل البنود للتقدير بنقرة واحدة.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">03</b><span><small>الاعتماد</small>مراجعة العميل والتوقيع من الهاتف</span></button><div class="more"><p>رابط واحد عبر واتساب للموافقة على كل بند والتوقيع باللمس.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">04</b><span><small>التنفيذ</small>لوحة المسارات والمؤقتات والمخزون</span></button><div class="more"><p>متابعة الرافعات والمخزون وساعات عمل الفنيين في شاشة واحدة.</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">05</b><span><small>الفوترة</small>فواتير مفصلة وروابط دفع عبر الإنترنت</span></button><div class="more"><p>تسجيل الدفع النقدي أو البطاقة أو إرسال رابط دفع عبر Stripe أو SSLCOMMERZ.</p><i class="bar"></i></div></div>
+</div>
+<div class="grid">
+<div class="view"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · home</span></p><img src="img/home.jpg" width="1440" height="810" alt="الصفحة العامة للورشة" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · DVI studio</span></p><img src="img/dvi.jpg" width="1440" height="810" alt="الفحص الرقمي" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · approval</span></p><img src="img/approval.jpg" width="1440" height="810" alt="صفحة اعتماد العميل" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · العربية</span></p><img src="img/arabic.jpg" width="1440" height="810" alt="لوحة المسارات بالعربية" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · invoice</span></p><img src="img/invoice.jpg" width="1440" height="810" alt="الفاتورة والدفع" loading="lazy"></div></div>
+</div>
+</div>
+</div></section>
+
+<section id="ar-price" class="tint"><div class="wrap">
+<div class="head mid"><p class="eye">العرض</p><h2>العرض بوضوح تام</h2></div>
+<div class="offer">
+<article><h3>ماذا تحصل عليه</h3><ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>الشيفرة المصدرية كاملة جاهزة للرفع</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>معالج تثبيت من المتصفح دون Terminal</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>العربية (RTL) والإنجليزية والبنغالية</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>29 اختباراً تلقائياً وملفات Docker و SQL</span></li></ul></article>
+<article class="deal"><h3>السعر</h3><b class="num">$69</b><p>دفعة واحدة بقيمة 69 دولاراً فقط. دون اشتراك شهري أو رسوم لكل مسار أو فني.</p><p>صفحة الشراء: <mark>قيد المراجعة على vibe96</mark></p><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=ar">افتح النسخة التجريبية<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article><h3>ما لا يفعله النظام</h3><ul class="no"><li><span>تعدد الفروع بنظام اشتراكات SaaS</span></li><li><span>مبيعات معارض السيارات</span></li><li><span>المحاسبة المزدوجة الكاملة</span></li><li><span>تطبيقات أصلية في متاجر الهواتف</span></li></ul></article>
+</div>
+<div class="padbox">
+<div><h3>جرّب لوحة توقيع العميل</h3><p>ارسم توقيعك بالإصبع أو الفأرة تماماً كما يوقّع العميل على التقدير. لا يُرسل أو يُحفظ أي شيء هنا.</p></div>
+<div><canvas class="pad" width="1000" height="300" role="img" aria-label="جرّب لوحة التوقيع"></canvas><p class="under"><button type="button">مسح</button><span aria-live="polite" data-ok="هكذا يوقّع العميل على تقدير الإصلاح من هاتفه."></span></p></div>
+</div>
+</div></section>
+
+<section id="ar-questions"><div class="wrap asks">
+<div class="head"><h2>الأسئلة الشائعة</h2></div>
+<div class="chat">
+<div><img src="img/logo.svg" alt=""><p><b>BayCheck</b><small>أسئلة وإجابات جاهزة</small></p></div>
+<div class="log" role="log" tabindex="0" aria-label="أسئلة وإجابات جاهزة"><p class="a">مرحباً! ماذا تود أن تعرف عن BayCheck؟ اختر سؤالاً لتظهر الإجابة هنا.</p></div>
+<div class="more1"><span>لديك سؤال آخر؟ تواصل معي.</span><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="البريد الإلكتروني" title="البريد الإلكتروني"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a></div>
+</div>
+<div class="picks">
+<button type="button" aria-pressed="false" data-answer="نعم. يعمل BayCheck على استضافة مشتركة عادية (cPanel أو DirectAdmin) مع PHP 8.3 و MySQL 8 دون الحاجة إلى Terminal أو Cron أو Worker."><span>هل يعمل على استضافة مشتركة عادية؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="لا. روابط واتساب تستخدم wa.me مباشرة مع رسالة جاهزة دون أي اشتراك شهري في WhatsApp API."><span>هل أحتاج إلى اشتراك WhatsApp API؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="لا. جميع وظائف الورشة تعمل دونه. تحتاج مفتاح OpenAI أو Anthropic فقط إذا أردت توليد ملخصات تلقائية للعميل."><span>هل مفتاح الذكاء الاصطناعي إجباري؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="تُعلَّم البنود المرفوضة وتعود قطع الغيار المحجوزة تلقائياً إلى المخزون، وتبقى البنود الموافق عليها فقط في الفاتورة."><span>ماذا يحدث إذا رفض العميل بعض البنود؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="الدفع النقدي والبطاقة والتحويل البنكي و bKash تعمل مباشرة، ويمكن تفعيل Stripe أو SSLCOMMERZ للدفع عبر الإنترنت بمفاتيحك الخاصة."><span>ما وسائل الدفع المدعومة؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+</div>
+</div></section>
+
+<section id="ar-demo" class="last"><div class="wrap"><div class="cta">
+<div><h2>جرّب النسخة التجريبية أولاً</h2><p>أربعة حسابات تجريبية جاهزة: المدير والمستشار والفني والعميل. جميع البيانات تجريبية في وضع التدريب.</p>
+<dl><div><dt>البريد</dt><dd dir="ltr">admin@baycheck.example</dd></div><div><dt>كلمة المرور</dt><dd dir="ltr">BayCheck!2027</dd></div></dl>
+<p class="go"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=ar">افتح النسخة التجريبية</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=ar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>جولة في المنتج</a></p></div>
+<div><h3>اسألني قبل الشراء</h3><p>أنا عبد الله، مطوّر BayCheck. أرسل لي سؤالك مباشرة.</p><p class="go"><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="البريد الإلكتروني" title="البريد الإلكتروني"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a><a class="btn ghost" href="https://abumusab-tech.github.io">شاهد منتجاتي الأخرى</a></p></div>
+</div></div></section>
+</main>
+
+<footer class="tint"><div class="wrap"><a class="me" href="#ar"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>إدارة ورشة السيارات والفحص الرقمي</small></span></a><span class="links"><a href="#ar-features">المزايا</a><a href="#ar-tour">الشاشات</a><a href="#ar-price">السعر</a><a href="#ar-questions">الأسئلة</a></span><small>الأسماء والسيارات والفواتير في الصور بيانات تجريبية.</small></div></footer>
+<a class="top" href="#ar" aria-label="العودة للأعلى"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</div>
+
+<!-- ==================== BANGLA ==================== -->
+<div class="site" lang="bn" dir="ltr" id="bn" data-title="BayCheck — গাড়ি মেরামত ওয়ার্কশপ ও ফটো DVI সফটওয়্যার" hidden>
+<header><nav class="wrap"><a class="me" href="#bn"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>গাড়ি মেরামত ও ফটো DVI</small></span></a><span class="links"><a class="home" href="https://abumusab-tech.github.io/#baycheck" aria-label="হোম"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>হোম</span></a><a href="#bn-features">সুবিধা</a><a href="#bn-tour">স্ক্রিন</a><a href="#bn-price">দাম</a><a href="#bn-questions">প্রশ্ন</a></span><span class="acts"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=bn"><i class="live"></i>লাইভ ডেমো</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=bn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>প্রোডাক্ট ট্যুর</a><span class="sw" role="group" aria-label="ভাষা"><a href="#en" lang="en" aria-label="English">EN</a><a href="#ar" lang="ar" aria-label="العربية">ع</a><a href="#bn" lang="bn" aria-label="বাংলা" aria-current="true">বাং</a></span></span></nav></header>
+
+<section class="hero"><div class="wrap">
+<h1>এক জায়গা থেকেই চালান আপনার <em>অটো ওয়ার্কশপ</em>।</h1>
+<p class="sub">১৬-পয়েন্ট ফটো ইনস্পেকশন, হোয়াটসঅ্যাপে এক-লিংক গ্রাহক অনুমোদন ও ফোন স্বাক্ষর, লাইভ বে বোর্ড, স্পেয়ার পার্টস স্টক এবং ইনভয়েসিং—সবই আপনার নিজের হোস্টিংয়ে, মাসিক ফি ছাড়াই।</p>
+<p class="go"><a class="btn hot big" href="#bn-features">সুবিধাগুলো দেখুন</a></p>
+<ul class="checks">
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>সম্পূর্ণ সোর্স কোড</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>মাসিক ফি নেই</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ইংরেজি, আরবি ও বাংলা</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ফোনে ফটো DVI ও স্বাক্ষর</li>
+<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Docker প্রস্তুত</li>
+</ul>
+<div class="scene">
+<div class="ghost1"></div><div class="ghost2"></div>
+<div class="win main"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · বে বোর্ড (বাংলা)</span></p><img src="img/bangla.jpg" width="1440" height="810" alt="BayCheck বাংলা ইন্টারফেসে ওয়ার্কশপ বে বোর্ড"></div>
+<div class="float f0"><small>ফটো DVI<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></small><b>১৬ পয়েন্ট</b><span>ছবিসহ নিরাপত্তা যাচাই</span></div>
+<div class="float f1"><small>অনুমোদন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></small><b>১ লিংক</b><span>ফোনে অনুমোদন ও স্বাক্ষর</span></div>
+</div>
+</div></section>
+
+<main>
+<section class="strip">
+<ul class="wrap legend">
+<li><b>১৬-পয়েন্ট ফটো ইনস্পেকশন</b><span>ফোনে বোঝানোর বদলে গ্রাহককে সরাসরি ছবি দেখান</span></li>
+<li><b>এক লিংকে ফোন অনুমোদন</b><span>প্রতিটি আইটেম আলাদাভাবে অনুমোদন ও আঙুলে স্বাক্ষর</span></li>
+<li><b>নিরাপদ স্পেয়ার পার্টস স্টক</b><span>কাজে যোগ হলে কমে, বাতিল হলে অটো স্টকে ফেরে</span></li>
+</ul>
+<div class="marq">
+<ul><li><b>Laravel 13</b> ও PHP 8.3</li><li><b>MySQL 8</b> ডাটাবেস</li><li><b>Blade</b> ও Tailwind CSS 4</li><li><b>Vite 8</b> ও plain JavaScript</li><li><b>২৯টি অটো টেস্ট</b> (২৩৪ অ্যাসার্শন)</li><li><b>bKash, Stripe ও SSLCOMMERZ</b></li><li><b>OpenAI ও Anthropic</b> সারাংশ</li><li><b>কোনো Cron বা Terminal লাগবে না</b></li></ul>
+<ul aria-hidden="true"><li><b>Laravel 13</b> ও PHP 8.3</li><li><b>MySQL 8</b> ডাটাবেস</li><li><b>Blade</b> ও Tailwind CSS 4</li><li><b>Vite 8</b> ও plain JavaScript</li><li><b>২৯টি অটো টেস্ট</b> (২৩৪ অ্যাসার্শন)</li><li><b>bKash, Stripe ও SSLCOMMERZ</b></li><li><b>OpenAI ও Anthropic</b> সারাংশ</li><li><b>কোনো Cron বা Terminal লাগবে না</b></li></ul>
+</div>
+<div class="wrap"><div class="stats">
+<div><b class="num">4</b><p>ধরনের ব্যবহারকারী ও আলাদা অনুমতি</p><p class="chips"><span>গ্রাহক</span><span>মেকানিক</span><span>অ্যাডভাইজর</span><span>অ্যাডমিন</span></p></div>
+<div><b class="num">16</b><p>পয়েন্ট ফটো ডিজিটাল ইনস্পেকশন</p><p class="chips"><span>ভালো</span><span>মনোযোগ দরকার</span><span>জরুরি</span></p></div>
+<div><b class="num">3</b><p>ভাষা, আরবি RTL-সহ</p><p class="chips"><span lang="en">English</span><span lang="ar">العربية</span><span lang="bn">বাংলা</span></p></div>
+<div><b class="num">0</b><p>মাসিক ফি বা প্রতি বে চার্জ</p><p class="once"><b>$69</b> একবার পেমেন্ট</p></div>
+</div></div>
+</section>
+
+<section id="bn-features" class="tint"><div class="wrap">
+<div class="head"><p class="eye">কী কী থাকছে</p><h2>গাড়ি জমা দেওয়া থেকে পেমেন্ট পর্যন্ত সবকিছু</h2><p class="lead">নিচের প্রতিটি সুবিধা তৈরি, পরীক্ষিত এবং লাইভ ডেমোতে চালু আছে।</p></div>
+<div class="cards">
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><h3>লাইভ বে ও লিফট বোর্ড</h3><p>কোন বে-তে কোন গাড়ি ও মেকানিক আছেন তা এক নজরে দেখুন।</p><ul class="dotsl"><li><span>১০ ধাপের জব কার্ড অগ্রগতি</span></li><li><span>এক ক্লিকে বে ও মেকানিক নির্ধারণ</span></li><li><span>ফাঁকা ও ব্যস্ত লিফটের লাইভ অবস্থা</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/bays?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card dark"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>১৬-পয়েন্ট ফটো DVI</h3><p>ছবিসহ স্বচ্ছ রিপোর্ট গ্রাহকের আস্থা বাড়ায়।</p><ul class="dotsl"><li><span>ব্রেক, টায়ার, অয়েল, ব্যাটারি ও সাসপেনশন</span></li><li><span>ফোন বা ট্যাবলেট থেকে সরাসরি ছবি আপলোড</span></li><li><span>এক ক্লিকে এস্টিমেটে যোগ করুন</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span><h3>এক লিংকে অনুমোদন ও স্বাক্ষর</h3><p>বারবার ফোন করার ঝামেলা শেষ।</p><ul class="dotsl"><li><span>হোয়াটসঅ্যাপে নিরাপদ লিংক পাঠান</span></li><li><span>গ্রাহক প্রতিটি আইটেম বেছে অনুমোদন করবেন</span></li><li><span>ফোনে আঙুল দিয়ে স্বাক্ষর সংরক্ষণ</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/approve/demo-approve-corolla-estimate-token-2027?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><h3>স্পেয়ার পার্টস ইনভেন্টরি</h3><p>পার্টসের হিসাব থাকবে শতভাগ নির্ভুল।</p><ul class="dotsl"><li><span>রো-লকড অটো স্টক সমন্বয়</span></li><li><span>গ্রাহক বাদ দিলে পার্টস অটো স্টকে ফেরে</span></li><li><span>শেলফ লোকেশন ও লো-স্টক সতর্কতা</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/workshop/inventory?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01"/></svg></span><h3>ইনভয়েস ও অনলাইন পেমেন্ট</h3><p>কাউন্টারে বা অনলাইনে সহজে বিল নিন।</p><ul class="dotsl"><li><span>ক্যাশ, কার্ড, ব্যাংক ট্রান্সফার ও বিকাশ</span></li><li><span>ঐচ্ছিক Stripe ও SSLCOMMERZ</span></li><li><span>আংশিক পেমেন্ট ও প্রিন্টযোগ্য ইনভয়েস</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/pay/demo-pay-invoice-0002-token-2027?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article class="card"><span class="ico warm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span><h3>বুকিং, টাইমার ও AI সারাংশ</h3><p>ব্যস্ত গ্যারেজের দৈনন্দিন সব কাজ।</p><ul class="dotsl"><li><span>অনলাইন বুকিং ও পাবলিক রিপেয়ার ট্র্যাকার</span></li><li><span>মেকানিক ওয়ার্ক টাইমার ও কমিশন রিপোর্ট</span></li><li><span>সার্ভিস রিমাইন্ডার ও ঐচ্ছিক AI সারাংশ</span></li></ul><a target="_blank" rel="noopener" class="btn line" href="https://baycheck.site.je/book?lang=bn">ডেমোতে দেখুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+</div>
+</div></section>
+
+<section id="bn-tour"><div class="wrap">
+<div class="head mid"><p class="eye">প্রোডাক্ট ট্যুর</p><h2>আসল স্ক্রিনগুলো দেখুন</h2><p class="lead">প্রতিটি ছবি চালু অ্যাপের নমুনা ডেটা থেকে নেওয়া।</p></div>
+<p class="go mid"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?tour=1&amp;lang=bn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>পুরো ট্যুর দেখুন</a></p>
+<div class="tour">
+<div>
+<div class="step on"><button type="button" aria-expanded="true"><b class="no">০১</b><span><small>বুকিং ও ট্র্যাক</small>অনলাইন সার্ভিস বুকিং ও ট্র্যাকার</span></button><div class="more"><p>অ্যাকাউন্ট ছাড়াই গ্রাহক সময় বুক করবেন এবং ট্র্যাকিং কোড দিয়ে অবস্থা দেখবেন।</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">০২</b><span><small>ইনস্পেকশন</small>১৬-পয়েন্ট ফটো DVI স্টুডিও</span></button><div class="more"><p>মেকানিক ছবিসহ সমস্যা নোট করবেন এবং এক ক্লিকে এস্টিমেটে পাঠাবেন।</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">০৩</b><span><small>অনুমোদন</small>গ্রাহকের অনুমোদন ও ফোন স্বাক্ষর</span></button><div class="more"><p>হোয়াটসঅ্যাপ লিংক থেকে ছবি দেখে আইটেম অনুমোদন ও আঙুলে স্বাক্ষর।</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">০৪</b><span><small>ওয়ার্কশপ</small>বাংলা ইন্টারফেসে বে বোর্ড ও জব কার্ড</span></button><div class="more"><p>ইংরেজি, আরবি ও বাংলায় সম্পূর্ণ ওয়ার্কশপ পরিচালনা করুন।</p><i class="bar"></i></div></div>
+<div class="step"><button type="button" aria-expanded="false"><b class="no">০৫</b><span><small>বিলিং</small>ইনভয়েস ও অনলাইন পেমেন্ট</span></button><div class="more"><p>বিকাশ, ক্যাশ, কার্ড অথবা Stripe ও SSLCOMMERZ-এ পেমেন্ট নিন।</p><i class="bar"></i></div></div>
+</div>
+<div class="grid">
+<div class="view"><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · home</span></p><img src="img/home.jpg" width="1440" height="810" alt="পাবলিক বুকিং ও ট্র্যাকিং পেজ" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · DVI studio</span></p><img src="img/dvi.jpg" width="1440" height="810" alt="১৬-পয়েন্ট ফটো ইনস্পেকশন" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · approval</span></p><img src="img/approval.jpg" width="1440" height="810" alt="গ্রাহক অনুমোদন পেজ" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · বাংলা</span></p><img src="img/bangla.jpg" width="1440" height="810" alt="বাংলা বে বোর্ড" loading="lazy"></div></div>
+<div class="view" hidden><div class="win"><p dir="ltr"><i></i><i></i><i></i><span>baycheck · invoice</span></p><img src="img/invoice.jpg" width="1440" height="810" alt="ইনভয়েস ও পেমেন্ট পেজ" loading="lazy"></div></div>
+</div>
+</div>
+</div></section>
+
+<section id="bn-price" class="tint"><div class="wrap">
+<div class="head mid"><p class="eye">অফার</p><h2>স্পষ্ট ও স্বচ্ছ অফার</h2></div>
+<div class="offer">
+<article><h3>আপনি যা পাচ্ছেন</h3><ul class="ticks"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>সম্পূর্ণ সোর্স কোড (শেয়ার্ড হোস্টিং, VPS ও Docker)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ব্রাউজার সেটআপ উইজার্ড (টার্মিনাল লাগবে না)</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ইংরেজি, আরবি (RTL) ও বাংলা</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>২৯টি অটো টেস্ট ও সেটআপ গাইড</span></li></ul></article>
+<article class="deal"><h3>দাম</h3><b class="num">$69</b><p>একবার $69 পেমেন্ট। কোনো মাসিক ফি বা প্রতি বে চার্জ নেই।</p><p>স্টোর পেজ: <mark>vibe96-এ রিভিউতে আছে</mark></p><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=bn">লাইভ ডেমো খুলুন<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a></article>
+<article><h3>যা এতে নেই</h3><ul class="no"><li><span>মাল্টি-ব্রাঞ্চ SaaS সাবস্ক্রিপশন বিলিং</span></li><li><span>গাড়ি কেনাবেচার শোরুম সিস্টেম</span></li><li><span>পূর্ণ ডাবল-এন্ট্রি অ্যাকাউন্টিং</span></li><li><span>নেটিভ অ্যাপ স্টোর মোবাইল অ্যাপ</span></li></ul></article>
+</div>
+<div class="padbox">
+<div><h3>গ্রাহক স্বাক্ষর প্যাড পরখ করুন</h3><p>মাউস বা আঙুল দিয়ে স্বাক্ষর করে দেখুন—এখানে আঁকা কিছু সংরক্ষণ হয় না।</p></div>
+<div><canvas class="pad" width="1000" height="300" role="img" aria-label="স্বাক্ষর প্যাড"></canvas><p class="under"><button type="button">মুছুন</button><span aria-live="polite" data-ok="ঠিক এভাবেই গ্রাহক ফোনে এস্টিমেট স্বাক্ষর করেন।"></span></p></div>
+</div>
+</div></section>
+
+<section id="bn-questions"><div class="wrap asks">
+<div class="head"><h2>প্রশ্ন ও উত্তর</h2></div>
+<div class="chat">
+<div><img src="img/logo.svg" alt=""><p><b>BayCheck</b><small>প্রশ্ন ও প্রস্তুত উত্তর</small></p></div>
+<div class="log" role="log" tabindex="0" aria-label="প্রশ্ন ও প্রস্তুত উত্তর"><p class="a">হ্যালো! BayCheck সম্পর্কে কী জানতে চান? যেকোনো একটি প্রশ্ন বেছে নিন, উত্তর এখানেই দেখা যাবে।</p></div>
+<div class="more1"><span>আরও প্রশ্ন আছে? জিজ্ঞেস করুন।</span><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="Email" title="Email"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a></div>
+</div>
+<div class="picks">
+<button type="button" aria-pressed="false" data-answer="হ্যাঁ। সাধারণ cPanel বা DirectAdmin শেয়ার্ড হোস্টিংয়ে PHP 8.3 ও MySQL 8 থাকলেই চলবে—কোনো টার্মিনাল, ক্রন বা ওয়ার্কার লাগবে না।"><span>সাধারণ শেয়ার্ড হোস্টিংয়ে কি চলবে?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="না। হোয়াটসঅ্যাপ শেয়ারিং সরাসরি wa.me লিংক ব্যবহার করে, তাই কোনো পেইড WhatsApp API লাগবে না।"><span>পেইড WhatsApp API কি লাগবে?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="ক্যাশ, কার্ড, ব্যাংক ট্রান্সফার ও বিকাশ সরাসরি কাজ করে। অনলাইন পেমেন্টের জন্য নিজের Stripe বা SSLCOMMERZ অ্যাকাউন্ট যুক্ত করতে পারবেন।"><span>কোন কোন পেমেন্ট মাধ্যম সমর্থিত?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="না। শুধু গ্রাহকের জন্য স্বয়ংক্রিয় AI সারাংশ তৈরি করতে চাইলে নিজের OpenAI বা Anthropic কী যুক্ত করবেন।"><span>AI API কী কি বাধ্যতামূলক?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+<button type="button" aria-pressed="false" data-answer="গ্রাহক কোনো আইটেম বাদ দিলে সেই পার্টস স্বয়ংক্রিয়ভাবে স্টকে ফেরত যায় এবং শুধু অনুমোদিত কাজের বিল তৈরি হয়।"><span>গ্রাহক কিছু কাজ বাদ দিলে স্টকের কী হয়?</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5"/></svg></button>
+</div>
+</div></section>
+
+<section id="bn-demo" class="last"><div class="wrap"><div class="cta">
+<div><h2>আগে ডেমো দেখুন, তারপর নিজের করে নিন</h2><p>অ্যাডমিন, অ্যাডভাইজর, মেকানিক ও গ্রাহক—চারটি নমুনা অ্যাকাউন্ট প্রস্তুত আছে।</p>
+<dl><div><dt>ইমেইল</dt><dd dir="ltr">admin@baycheck.example</dd></div><div><dt>পাসওয়ার্ড</dt><dd dir="ltr">BayCheck!2027</dd></div></dl>
+<p class="go"><a target="_blank" rel="noopener" class="btn hot" href="https://baycheck.site.je/?lang=bn">লাইভ ডেমো খুলুন</a><a target="_blank" rel="noopener" class="btn ghost" href="https://baycheck.site.je/?tour=1&amp;lang=bn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>প্রোডাক্ট ট্যুর</a></p></div>
+<div><h3>কেনার আগে আমাকে জিজ্ঞেস করুন</h3><p>আমি আবদুল্লাহ, BayCheck আমার তৈরি। আপনার প্রশ্ন পাঠান।</p><p class="go"><a class="wa" href="https://wa.me/arfsian" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="wa gm" href="mailto:arif.nsu12@gmail.com" aria-label="Email" title="Email"><svg width="24" height="18" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a><a class="btn ghost" href="https://abumusab-tech.github.io">আমার অন্য প্রোডাক্ট দেখুন</a></p></div>
+</div></div></section>
+</main>
+
+<footer class="tint"><div class="wrap"><a class="me" href="#bn"><img src="img/logo.svg" width="40" height="40" alt=""><span><b>BayCheck</b><small>গাড়ি মেরামত ও ফটো DVI</small></span></a><span class="links"><a href="#bn-features">সুবিধা</a><a href="#bn-tour">স্ক্রিন</a><a href="#bn-price">দাম</a><a href="#bn-questions">প্রশ্ন</a></span><small>ছবির মানুষ, গাড়ি ও ইনভয়েস নমুনা ডেটা।</small></div></footer>
+<a class="top" href="#bn" aria-label="ওপরে যান"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</div>
+
+<script>
+const T={open(l){location.replace("https://baycheck.site.je/?tour=1&lang="+l)},close(){}};
+{const $=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='en';
+const go=()=>{const h=location.hash.slice(1);lang=/^(ar|bn|en)(-|$)/.exec(h)?.[1]||'en';let s;$('.site').forEach(x=>{x.hidden=x.id!==lang;if(!x.hidden)s=x});
+document.documentElement.lang=lang;document.documentElement.dir=s.dir;document.title=s.dataset.title;
+if(h===lang+'-play')return T.open(lang);T.close();const t=h&&document.getElementById(h);t&&t!==s?t.scrollIntoView():h&&scrollTo(0,0)};
+$('[role=tablist]').forEach(l=>{const b=$('[role=tab]',l);const pick=i=>b.forEach((x,j)=>{x.ariaSelected=i==j;x.tabIndex=i==j?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=i!=j});
+b.forEach((x,i)=>{x.onclick=()=>pick(i);x.onkeydown=e=>{let d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;if(getComputedStyle(l).direction=='rtl')d=-d;const n=(i+d+b.length)%b.length;pick(n);b[n].focus()}})});
+$('.tour').forEach(t=>{const s=$('.step',t),v=$('.view',t);let n=0,own=calm;const pick=i=>{n=i;s.forEach((x,j)=>{x.classList.toggle('on',i==j);x.firstElementChild.ariaExpanded=i==j;v[j].hidden=i!=j})};
+t.classList.toggle('auto',!own);s.forEach((x,i)=>{x.firstElementChild.onclick=()=>{own=true;t.classList.remove('auto');pick(i)};x.querySelector('.bar').onanimationend=()=>own||pick((n+1)%s.length)});
+new IntersectionObserver(e=>t.classList.toggle('seen',e[0].isIntersecting),{threshold:.25}).observe(t)});
+$('.pad').forEach(c=>{const x=c.getContext('2d'),out=c.parentNode.querySelector('span');let on=0;x.lineWidth=6;x.lineCap=x.lineJoin='round';x.strokeStyle='#0c2f70';
+const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.addEventListener('pointerdown',e=>{on=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...at(e))});
+c.addEventListener('pointermove',e=>{if(on){x.lineTo(...at(e));x.stroke()}});
+for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>{if(on)out.textContent=out.dataset.ok;on=0});
+c.parentNode.querySelector('button').onclick=()=>{x.clearRect(0,0,c.width,c.height);out.textContent=''}});
+$('.asks').forEach(a=>{const box=a.querySelector('.chat'),log=a.querySelector('.log'),picks=$('.picks button',a);let wait=0,finish=null;
+const add=(c,text)=>{const p=document.createElement('p');p.className=c+' new';if(text)p.textContent=text;log.append(p);return p},down=()=>log.scrollTo({top:log.scrollHeight,behavior:calm?'auto':'smooth'});
+picks.forEach(b=>b.onclick=()=>{finish?.();picks.forEach(x=>x.ariaPressed=x==b);add('q',b.firstElementChild.textContent);
+const r=box.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)box.scrollIntoView({block:innerWidth>860?'nearest':'start',behavior:calm?'auto':'smooth'});
+const p=add('a');finish=()=>{clearTimeout(wait);finish=null;p.className='a';p.textContent=b.dataset.answer;down()};if(calm)return finish();
+p.classList.add('dots3');p.append(...[0,1,2].map(()=>document.createElement('i')));down();wait=setTimeout(()=>finish(),800)})});
+addEventListener('hashchange',go);go()}
+</script>
+</body>
+</html>
