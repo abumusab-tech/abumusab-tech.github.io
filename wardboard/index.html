@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WardBoard — small hospital ward, bed &amp; shift-handover management</title>
+<meta name="description" content="Self-hosted inpatient ward and bed management software for 10 to 60 bed private hospitals, nursing homes, maternity and recovery wards. Live bed map, housekeeping turnover timer, SBAR shift handovers, staff roster and stay billing in English, Arabic (RTL) and Bangla.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#061430;--navy:#0c2f70;--blue:#1d50af;--sky:#1e9bff;--hot:#d96e02;--ink:#151e2e;--soft:#5b697e;--mid:#3b4a63;--line:#e3eaf5;--edge:#c4d3ec;--tint:#f5f8fd;--pale:rgba(214,226,245,.86);--glass:rgba(255,255,255,.08);--rim:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","IBM Plex Sans Arabic","Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;word-spacing:.08em;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px);color:var(--navy)}h3{font-size:21px;color:var(--navy)}
+a{color:var(--blue)}img{display:block;max-width:100%;height:auto}button{font:inherit;cursor:pointer}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(38px,4.4vw,60px)}
+.tint{background:var(--tint);border-block:1px solid var(--line)}
+.head{max-width:740px;margin:0 auto clamp(24px,3vw,36px);text-align:center}
+.eye{margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b95c00}
+.lead{margin-top:12px;font-size:17px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hot{background:#c96400;color:#fff;box-shadow:0 12px 24px -10px rgba(217,110,2,.65)}.hot:hover{background:#b35900}
+.ghost{background:var(--glass);border-color:var(--rim);color:#fff}.ghost:hover{background:rgba(255,255,255,.16)}
+.navy{background:var(--navy);color:#fff}.navy:hover{background:var(--blue)}
+.line{background:#fff;border-color:var(--edge);color:var(--blue)}.line:hover{background:#eaf1fc}
+
+header{position:sticky;top:0;z-index:20;background:rgba(6,20,48,.96);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;align-items:center;gap:18px;min-height:72px}
+.me{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.me img{width:40px;height:40px;border-radius:10px}.me b{display:block;font-size:19px}.me small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.links{display:flex;gap:4px}.links a{padding:8px 12px;border-radius:99px;font-size:14.5px;font-weight:600;text-decoration:none;color:rgba(226,234,248,.88)}.links a:hover{background:var(--glass);color:#fff}
+.acts{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+
+.hero{padding:44px 0 36px;text-align:center;color:#fff;background:radial-gradient(60% 55% at 85% 20%,#1c4cab 0,transparent 100%),radial-gradient(55% 50% at 10% 80%,#123c8d 0,transparent 100%),var(--night)}
+h1{font-size:clamp(34px,4.8vw,58px);line-height:1.06}h1 em{font-style:normal;color:var(--sky)}
+.sub{max-width:740px;margin:16px auto 0;font-size:17.5px;color:var(--pale)}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.checks li{padding:6px 14px;border:1px solid rgba(255,255,255,.15);border-radius:99px;background:var(--glass);font-size:14px;font-weight:600}
+.win{margin-top:34px;overflow:hidden;border-radius:16px;background:#eef2f9;border:1px solid #d9e2f0;box-shadow:0 34px 70px -24px rgba(6,20,48,.6);text-align:start}
+.win>p{display:flex;align-items:center;gap:7px;padding:10px 16px}.win>p i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.win>p i+i{background:#f5bd4f}.win>p i+i+i{background:#61c98a}.win span{margin-inline-start:8px;padding:3px 12px;border-radius:7px;background:#fff;font:500 12px "JetBrains Mono",monospace;color:var(--mid)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:24px;color:#fff;background:radial-gradient(40% 70% at 85% 0,rgba(217,110,2,.34),transparent),linear-gradient(120deg,var(--night),#0c2f7c 75%,#113a90)}
+.stats>div{padding:28px 24px}.stats>div+div{border-inline-start:1px solid rgba(255,255,255,.12)}.num{font:800 42px/1 "Plus Jakarta Sans",sans-serif}.stats p{margin-top:8px;color:var(--pale);font-size:14.5px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.card p{margin-top:8px;color:var(--soft);font-size:15px}
+.tag{display:inline-block;margin-bottom:12px;padding:4px 11px;border-radius:99px;background:#e6eefa;color:var(--navy);font-size:12.5px;font-weight:700}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.tabs button{padding:8px 16px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--mid);font-size:14px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.shot-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -24px rgba(6,20,48,.3)}
+.shot-cap{padding:14px 20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mid);background:var(--tint)}
+
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stack dl{border:1px solid var(--line);border-radius:18px;padding:6px 22px;background:#fff}.stack dl div{display:grid;grid-template-columns:180px 1fr;gap:8px 20px;padding-block:12px}.stack dl div+div{border-top:1px solid var(--line)}.stack dt{font-weight:700;color:var(--navy)}.stack dd{color:var(--mid)}
+
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.chat{display:flex;flex-direction:column;height:420px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -28px rgba(6,20,48,.35)}
+.chat-h{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(120deg,var(--night),var(--navy))}
+.chat-h img{width:36px;height:36px;border-radius:8px}
+.log{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px;overflow-y:auto;background:var(--tint)}
+.log p{max-width:88%;padding:11px 15px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.log .a{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.log .q{align-self:flex-end;background:var(--navy);color:#fff;font-weight:600}
+.picks{display:grid;gap:10px}.picks button{padding:13px 16px;border:1px solid var(--edge);border-radius:14px;background:#fff;text-align:start;font-weight:700;color:var(--ink)}.picks button:hover{border-color:var(--blue);background:var(--tint)}
+
+.cta{padding:36px;border-radius:24px;color:#fff;text-align:center;background:radial-gradient(40% 70% at 80% 100%,rgba(217,110,2,.42),transparent),linear-gradient(130deg,var(--night),var(--navy) 55%,var(--blue))}
+.cta h2{color:#fff}.cta p{margin:12px auto 0;max-width:56ch;color:var(--pale)}
+footer{padding-block:28px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.stats,.cards,.roles,.asks{grid-template-columns:1fr}.stack dl div{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="me" href="../index.html#wardboard"><img src="img/logo.svg" alt="WardBoard"><span><b>WardBoard</b><small>Ward, Bed &amp; Handover</small></span></a>
+    <span class="links">
+      <a href="../index.html#wardboard">Home</a>
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#roles">Roles</a>
+      <a href="#faq">Questions</a>
+    </span>
+    <span class="acts">
+      <a class="btn ghost" href="#screens">10 Screens</a>
+      <a class="btn hot" href="https://vibe96.com/b/abdullah" target="_blank" rel="noopener">Get on vibe96 · $89 launch</a>
+    </span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Every free bed, cleaning timer &amp; <em>shift handover</em> in one calm screen</h1>
+      <p class="sub">Self-hosted Laravel 13 web app built for 10 to 60 bed private hospitals, nursing homes, maternity suites, and post-op recovery wards. No monthly per-bed fee.</p>
+      <div class="go" style="margin-top:22px">
+        <a class="btn hot" href="https://vibe96.com/b/abdullah" target="_blank" rel="noopener">Buy on vibe96 — $89 launch ($108 regular)</a>
+        <a class="btn ghost" href="#screens">Browse all 10 screens</a>
+      </div>
+      <ul class="checks">
+        <li>Live Ward &amp; Bed Map</li>
+        <li>Housekeeping Turnover Timer</li>
+        <li>SBAR Handover Sign-Off</li>
+        <li>EN · العربية (RTL) · বাংলা</li>
+        <li>Shared Hosting Ready</li>
+      </ul>
+      <div class="win">
+        <p><i></i><i></i><i></i><span>wardboard · live ward &amp; bed map</span></p>
+        <img src="img/02-ward-board-en.png" width="1920" height="1080" alt="WardBoard live ward and bed map with status KPIs and bed tiles">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div><div class="num">$89</div><p>Launch offer ($108 regular single-site licence on vibe96)</p></div>
+        <div><div class="num">6</div><p>Built-in staff roles with explicit controller gates</p></div>
+        <div><div class="num">3</div><p>Languages included: English, Arabic (RTL) &amp; Bangla</p></div>
+        <div><div class="num">0</div><p>Queue workers, cron jobs, symlinks, or security advisories</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="tint">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Live app screenshots (1920 × 1080)</p>
+        <h2>Walk through every ward workflow</h2>
+        <p class="lead">Every screenshot below comes directly from the running WardBoard v1.0.0 Laravel application with sample hospital data.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-img="img/02-ward-board-en.png" data-cap="Live Ward & Bed Map (English) — real-time occupancy KPIs, floor/ward filters, oxygen & isolation tags, vitals alert badges, maternity mother-baby badges, and cleaning timers.">Ward &amp; Bed Map</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/03-ward-board-ar-rtl.png" data-cap="Full Arabic RTL layout — mirrored navigation, bed cards, badges, and filters built for GCC and Middle East private hospitals.">Arabic (RTL)</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/04-ward-board-bn.png" data-cap="Bangla interface — clean Hind Siliguri typography for private hospitals, clinics, and nursing homes across Bangladesh.">Bangla</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/05-stay-chart-vitals.png" data-cap="Patient Stay Chart — clinical overview, maternity newborn cot notes, bedside vitals log with caution flags, bed transfer & discharge forms, and Family Stay link.">Stay Chart &amp; Vitals</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/06-sbar-handovers.png" data-cap="SBAR Shift Handovers — Situation, Background, Assessment, Recommendation, pending tasks, mandatory incoming-nurse sign-off, WhatsApp share, and AI briefing draft.">SBAR Handovers</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/07-housekeeping-queue.png" data-cap="Housekeeping Turnover Queue — discharged and transferred beds enter Cleaning automatically with elapsed-minute timers until marked Ready.">Housekeeping</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/08-staff-roster.png" data-cap="Ward Staff Roster — assign Morning, Evening, and Night nurses per ward with Charge Nurse badges and high bed-to-nurse ratio alerts.">Staff Roster</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/09-stay-billing.png" data-cap="Inpatient Stay Billing — automatic daily bed tariffs across transfers, oxygen & nursing add-ons, Cash/Card/Bank/bKash deposits, and printable stay bills.">Stay Billing</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/10-reports.png" data-cap="Occupancy & Turnover Reports — live occupancy %, admissions/discharges, collections, average bed turnover minutes, and UTF-8 CSV export.">Reports</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/01-home-en.png" data-cap="Public Hospital Landing — aggregate bed summary, interactive product tour button, and one-click demo role switcher when Demo Mode is enabled.">Home Screen</button>
+      </div>
+      <div class="shot-frame">
+        <img id="shotImg" src="img/02-ward-board-en.png" width="1920" height="1080" alt="WardBoard screenshot preview">
+        <p id="shotCap" class="shot-cap">Live Ward &amp; Bed Map (English) — real-time occupancy KPIs, floor/ward filters, oxygen &amp; isolation tags, vitals alert badges, maternity mother-baby badges, and cleaning timers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Built for inpatient teams</p>
+        <h2>Focused ward tools without ERP bloat</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="tag">ADT &amp; Concurrency</span><h3>Row-locked bed allocation</h3><p>MySQL transactions with <code>lockForUpdate()</code> prevent two nurses from double-booking the same bed during busy shifts.</p></article>
+        <article class="card"><span class="tag">Zero Ghost Occupancy</span><h3>Housekeeping turnover timer</h3><p>Discharges and bed transfers automatically place the vacated bed into Cleaning until Housekeeping taps Mark Ready.</p></article>
+        <article class="card"><span class="tag">Clinical Continuity</span><h3>SBAR shift handovers</h3><p>Structured Situation, Background, Assessment, Recommendation notes with mandatory incoming-nurse sign-off and optional AI briefing draft.</p></article>
+        <article class="card"><span class="tag">Bedside Care</span><h3>Vitals log &amp; maternity notes</h3><p>Track BP, pulse, temp, SpO₂, and pain with visual caution flags plus mother-newborn cot notes for postnatal wards.</p></article>
+        <article class="card"><span class="tag">Transparent Billing</span><h3>Stay tariffs &amp; deposits</h3><p>Daily bed charges recalculate cleanly across transfers alongside oxygen, nursing care, and Cash/Card/Bank/bKash deposits.</p></article>
+        <article class="card"><span class="tag">Security &amp; Hosting</span><h3>Zero-symlink &amp; strict CSP</h3><p>Authorized file streaming without symlinks, per-request CSP nonces, explicit in-controller gates, and browser <code>/install</code> setup.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" class="tint">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Role-based access</p>
+        <h2>Six focused staff roles</h2>
+      </div>
+      <div class="roles">
+        <div class="card"><h3>Hospital Admin</h3><p>Full access to wards, beds, staff accounts, hospital settings, encrypted API keys, billing, and reports.</p></div>
+        <div class="card"><h3>Head Nurse / Supervisor</h3><p>Manages wards, beds, shift rosters, admissions, transfers, discharges, SBAR handovers, and billing views.</p></div>
+        <div class="card"><h3>Ward Nurse</h3><p>Admits, transfers, and discharges patients, logs bedside vitals, uploads attachments, and signs off shift handovers.</p></div>
+        <div class="card"><h3>Housekeeping / Orderly</h3><p>Focused sanitization queue showing elapsed cleaning minutes and one-tap Mark Ready sign-off.</p></div>
+        <div class="card"><h3>Reception &amp; Billing</h3><p>Views live bed occupancy, manages stay invoices, add-on charges, deposits/payments, and CSV exports.</p></div>
+        <div class="card"><h3>Attending Doctor</h3><p>Clean read-only clinical overview of ward beds, admitted patients, vitals trends, and SBAR handovers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="wrap">
+      <div class="head"><p class="eye">Under the hood</p><h2>Technical summary</h2></div>
+      <dl>
+        <div><dt>Framework &amp; Stack</dt><dd>Laravel 13.50.0, PHP 8.3+, MySQL 8.0+ / MariaDB 10.6+, Blade, Tailwind CSS 4.3.5, Vite 8.4.6, plain JavaScript.</dd></div>
+        <div><dt>Shared Hosting</dt><dd>Runs on standard cPanel / shared hosts with zero queue workers, zero cron jobs, zero symlinks, and automatic first-visit <code>.env</code> + <code>APP_KEY</code> setup.</dd></div>
+        <div><dt>Tests &amp; Security</dt><dd>13 automated PHPUnit feature tests (88 assertions), 0 Composer advisories, 0 npm vulnerabilities, strict CSP, and explicit in-controller Gate authorization.</dd></div>
+        <div><dt>Good to Know</dt><dd>Focused on single-location 10–60 bed facilities. Does not include pharmacy stock, lab/radiology, outpatient token queues, or native mobile apps. Operational tool only — does not claim HIPAA, NPHIES, or Malaffi certification.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" class="tint">
+    <div class="wrap">
+      <div class="head"><p class="eye">Questions</p><h2>Ask about WardBoard</h2></div>
+      <div class="asks">
+        <div class="chat">
+          <div class="chat-h"><img src="img/logo.svg" alt=""><div><b>WardBoard Assistant</b><br><small>Tap any question to read the answer</small></div></div>
+          <div id="chatLog" class="log"><p class="a">Hi! Pick any question on the right to see how WardBoard installs, scales, and handles wards, handovers, and languages.</p></div>
+        </div>
+        <div class="picks">
+          <button type="button" data-q="Does WardBoard run on normal cPanel shared hosting?" data-a="Yes. Upload wardboard-1.0.0.zip to public_html, create an empty MySQL database, and visit your domain. WardBoard generates .env automatically and walks you through /install using storage/setup-key.txt — no SSH, queue worker, cron job, or symlink needed.">Does WardBoard run on normal cPanel shared hosting?</button>
+          <button type="button" data-q="How does it prevent double-booking a bed?" data-a="Admissions and bed transfers run inside MySQL transactions using row-level lockForUpdate() locks. If two nurses try to assign the same bed simultaneously, the second request is blocked cleanly.">How does it prevent double-booking a bed?</button>
+          <button type="button" data-q="Does it support Arabic RTL and Bangla out of the box?" data-a="Yes. English, Arabic (with full right-to-left layout and IBM Plex Sans Arabic font), and Bangla (with Hind Siliguri font and UTF-8 BOM CSV exports) are built in and switchable in one click.">Does it support Arabic RTL and Bangla out of the box?</button>
+          <button type="button" data-q="Is the AI shift handover summary required?" data-a="No, it is completely optional. You can use your own OpenAI or Anthropic key with a daily cap, keep Practice Mode enabled for offline structured drafts, or log SBAR handovers manually.">Is the AI shift handover summary required?</button>
+          <button type="button" data-q="What is the pricing and licence?" data-a="WardBoard is $108 for a single-site licence on vibe96, with a $89 launch offer. You own the full Laravel source code with no monthly per-bed fees.">What is the pricing and licence?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready to replace ward whiteboards?</h2>
+        <p>Full Laravel 13 source code, shared-hosting ZIP, Docker Compose, SQL schema, automated tests, and setup guide included.</p>
+        <div class="go" style="margin-top:22px">
+          <a class="btn hot" href="https://vibe96.com/b/abdullah" target="_blank" rel="noopener">Get WardBoard on vibe96 ($89 launch)</a>
+          <a class="btn ghost" href="../index.html#wardboard">Back to Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>WardBoard v1.0.0 · Built by Abdullah</span>
+    <span>All patients, beds, and hospital records in screenshots are fictional sample data.</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected','false')});
+    btn.setAttribute('aria-selected','true');
+    document.getElementById('shotImg').src=btn.dataset.img;
+    document.getElementById('shotCap').textContent=btn.dataset.cap;
+  });
+});
+document.querySelectorAll('.picks button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var log=document.getElementById('chatLog');
+    var q=document.createElement('p');q.className='q';q.textContent=btn.dataset.q;
+    var a=document.createElement('p');a.className='a';a.textContent=btn.dataset.a;
+    log.append(q,a);log.scrollTop=log.scrollHeight;
+  });
+});
+</script>
+</body>
+</html>
