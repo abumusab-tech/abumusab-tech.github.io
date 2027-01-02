@@ -153,6 +153,32 @@ h1{word-spacing:.16em}h2{word-spacing:.12em}h3,h4,.step button,.me b{word-spacin
 :lang(bn):is(h1,h2){word-spacing:.05em}:lang(bn):is(h3,h4,button,b){word-spacing:normal}
 /* Home link back to portfolio */
 .home svg{display:none}@media(max-width:1180px){header .links{display:flex}header .links a:not(.home){display:none}}@media(max-width:780px){nav .me small{display:none}}@media(max-width:700px){nav{column-gap:10px}header .links .home{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff}.home svg{display:block;width:22px;height:22px}.home span{display:none}}@media(max-width:360px){nav{column-gap:2px}.me{gap:8px}.me b{font-size:17px}header .links .home{width:34px}}
+
+/* vibe96 independent code audit */
+.audit{margin-top:28px;padding:26px 30px;border:1px solid var(--line);border-radius:24px;background:var(--tint)}
+.audit-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:20px}
+.audit-hd .eye{display:inline-flex;align-items:center;gap:7px;margin-bottom:6px}
+.audit-hd .eye svg{width:16px;height:16px;color:#b95c00}
+.audit-hd h3{font-size:clamp(21px,2.2vw,26px);color:var(--navy)}
+.audit-meta{margin-top:4px;font-size:14px;color:var(--soft)}
+.audit-tot{display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:16px;color:#fff;background:linear-gradient(130deg,var(--night),var(--navy));box-shadow:0 16px 30px -18px rgba(6,20,48,.65)}
+.audit-tot b{font:800 32px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}
+.audit-tot b small{font-size:16px;font-weight:600;opacity:.65;letter-spacing:0}
+.audit-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700;color:#dff7e8;white-space:nowrap}
+.audit-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.audit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.audit-c{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 18px -14px rgba(12,47,112,.3)}
+.audit-c span{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.audit-c b{display:block;margin-top:6px;font:800 30px/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--navy)}[dir=rtl] .audit-c b{text-align:right}
+.audit-c b.md{color:#b95c00}
+.audit-c b.lo{color:#9a3412}
+.audit-c i{display:block;height:6px;margin-top:12px;border-radius:99px;background:#e6edf8;overflow:hidden}
+.audit-c u{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.audit-c b.md+i u{background:#d96e02}
+.audit-c b.lo+i u{background:#c2410c}
+.audit-ft{margin-top:16px;font-size:13.5px;color:var(--soft)}
+@media(max-width:900px){.audit-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.audit{padding:22px 18px}.audit-grid{grid-template-columns:1fr}.audit-tot{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -375,7 +401,8 @@ h1{word-spacing:.16em}h2{word-spacing:.12em}h3,h4,.step button,.me b{word-spacin
 <div><dt>Included docs</dt><dd>Browser setup wizard, shared-hosting &amp; Docker Compose guides, SQL schema &amp; seed, architecture guide</dd></div>
 <div><dt>AI coding tools</dt><dd>Claude Code and Google Antigravity</dd></div>
 </dl>
-</div></section>
+</div>
+<div class="wrap"><div class="audit"><div class="audit-hd"><div><p class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Independent code audit · vibe96</p><h3>Verified codebase quality</h3><p class="audit-meta">Run #5338 · v1.0.0 · 1 Jan 2027 · Pass threshold 75</p></div><div class="audit-tot"><b dir="ltr">77<small>/100</small></b><span class="audit-badge"><i></i>Passed · 0 failing</span></div></div><ul class="audit-grid"><li class="audit-c"><span>Security</span><b class="md" dir="ltr">74</b><i><u style="width:74%"></u></i></li><li class="audit-c"><span>Code structure</span><b class="md" dir="ltr">84</b><i><u style="width:84%"></u></i></li><li class="audit-c"><span>Dependency health</span><b class="hi" dir="ltr">88</b><i><u style="width:88%"></u></i></li><li class="audit-c"><span>Build &amp; deploy</span><b class="md" dir="ltr">72</b><i><u style="width:72%"></u></i></li></ul><p class="audit-ft">Audited on v1.0.0 · Works with Vibe Studio badge · v1.1.0 built to clear all 4 warnings (29 tests, 0 advisories).</p></div></div></section>
 
 <section id="en-price" class="tint"><div class="wrap">
 <div class="head mid"><p class="eye">The offer</p><h2>The offer, in writing</h2></div>
@@ -580,6 +607,8 @@ h1{word-spacing:.16em}h2{word-spacing:.12em}h3,h4,.step button,.me b{word-spacin
 </div>
 </div></section>
 
+<section><div class="wrap"><div class="audit"><div class="audit-hd"><div><p class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>تدقيق برمجي مستقل · vibe96</p><h3>جودة شيفرة مُدقَّقة</h3><p class="audit-meta">فحص #5338 · الإصدار 1.0.0 · 1 يناير 2027 · حد النجاح 75</p></div><div class="audit-tot"><b dir="ltr">77<small>/100</small></b><span class="audit-badge"><i></i>ناجح · دون أخطاء حرجة</span></div></div><ul class="audit-grid"><li class="audit-c"><span>الأمان</span><b class="md" dir="ltr">74</b><i><u style="width:74%"></u></i></li><li class="audit-c"><span>بنية الكود</span><b class="md" dir="ltr">84</b><i><u style="width:84%"></u></i></li><li class="audit-c"><span>سلامة الحزم</span><b class="hi" dir="ltr">88</b><i><u style="width:88%"></u></i></li><li class="audit-c"><span>البناء والنشر</span><b class="md" dir="ltr">72</b><i><u style="width:72%"></u></i></li></ul><p class="audit-ft">تم التدقيق على الإصدار 1.0.0 · شارة Works with Vibe Studio · الإصدار 1.1.0 جاهز لمعالجة جميع الملاحظات.</p></div></div></section>
+
 <section id="ar-price" class="tint"><div class="wrap">
 <div class="head mid"><p class="eye">العرض</p><h2>العرض بوضوح تام</h2></div>
 <div class="offer">
@@ -695,6 +724,8 @@ h1{word-spacing:.16em}h2{word-spacing:.12em}h3,h4,.step button,.me b{word-spacin
 </div>
 </div>
 </div></section>
+
+<section><div class="wrap"><div class="audit"><div class="audit-hd"><div><p class="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>স্বাধীন কোড অডিট · vibe96</p><h3>যাচাইকৃত কোড মান</h3><p class="audit-meta">রান #5338 · সংস্করণ 1.0.0 · ১ জানুয়ারি ২০২৭ · পাস মার্ক ৭৫</p></div><div class="audit-tot"><b dir="ltr">77<small>/100</small></b><span class="audit-badge"><i></i>উত্তীর্ণ · ০ ব্যর্থ</span></div></div><ul class="audit-grid"><li class="audit-c"><span>নিরাপত্তা</span><b class="md" dir="ltr">74</b><i><u style="width:74%"></u></i></li><li class="audit-c"><span>কোড কাঠামো</span><b class="md" dir="ltr">84</b><i><u style="width:84%"></u></i></li><li class="audit-c"><span>প্যাকেজ স্বাস্থ্য</span><b class="hi" dir="ltr">88</b><i><u style="width:88%"></u></i></li><li class="audit-c"><span>বিল্ড ও ডিপ্লয়</span><b class="md" dir="ltr">72</b><i><u style="width:72%"></u></i></li></ul><p class="audit-ft">সংস্করণ 1.0.0-এ অডিট সম্পন্ন · Works with Vibe Studio ব্যাজ · 1.1.0-এ সব ৪টি সতর্কতা সমাধান করা হয়েছে।</p></div></div></section>
 
 <section id="bn-price" class="tint"><div class="wrap">
 <div class="head mid"><p class="eye">অফার</p><h2>স্পষ্ট ও স্বচ্ছ অফার</h2></div>
