@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysioChart — physiotherapy clinic booking, SOAP notes &amp; exercise plans</title>
+<meta name="description" content="Self-hosted physiotherapy, sports rehab, chiropractic, and osteopathy clinic software: conflict-free online booking, encrypted SOAP notes, interactive body chart, home exercise plans, progress timelines, and invoicing in 7 languages.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#061430;--navy:#0c2f70;--blue:#1d50af;--sky:#1e9bff;--hot:#d96e02;--ink:#151e2e;--soft:#5b697e;--mid:#3b4a63;--line:#e3eaf5;--edge:#c4d3ec;--tint:#f5f8fd;--pale:rgba(214,226,245,.86);--glass:rgba(255,255,255,.08);--rim:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","IBM Plex Sans Arabic","Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;word-spacing:.08em;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px);color:var(--navy)}h3{font-size:21px;color:var(--navy)}
+a{color:var(--blue)}img{display:block;max-width:100%;height:auto}button{font:inherit;cursor:pointer}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(38px,4.4vw,60px)}
+.tint{background:var(--tint);border-block:1px solid var(--line)}
+.head{max-width:740px;margin:0 auto clamp(24px,3vw,36px);text-align:center}
+.eye{margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b95c00}
+.lead{margin-top:12px;font-size:17px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hot{background:#c96400;color:#fff;box-shadow:0 12px 24px -10px rgba(217,110,2,.65)}.hot:hover{background:#b35900}
+.ghost{background:var(--glass);border-color:var(--rim);color:#fff}.ghost:hover{background:rgba(255,255,255,.16)}
+.navy{background:var(--navy);color:#fff}.navy:hover{background:var(--blue)}
+.line{background:#fff;border-color:var(--edge);color:var(--blue)}.line:hover{background:#eaf1fc}
+
+header{position:sticky;top:0;z-index:20;background:rgba(6,20,48,.96);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;align-items:center;gap:18px;min-height:72px}
+.me{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.me img{width:40px;height:40px;border-radius:10px}.me b{display:block;font-size:19px}.me small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.links{display:flex;gap:4px}.links a{padding:8px 12px;border-radius:99px;font-size:14.5px;font-weight:600;text-decoration:none;color:rgba(226,234,248,.88)}.links a:hover{background:var(--glass);color:#fff}
+.acts{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+
+.hero{padding:44px 0 36px;text-align:center;color:#fff;background:radial-gradient(60% 55% at 85% 20%,#1c4cab 0,transparent 100%),radial-gradient(55% 50% at 10% 80%,#123c8d 0,transparent 100%),var(--night)}
+h1{font-size:clamp(34px,4.8vw,58px);line-height:1.06}h1 em{font-style:normal;color:var(--sky)}
+.sub{max-width:760px;margin:16px auto 0;font-size:17.5px;color:var(--pale)}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}.checks li{padding:6px 14px;border:1px solid rgba(255,255,255,.15);border-radius:99px;background:var(--glass);font-size:14px;font-weight:600}
+.win{margin-top:34px;overflow:hidden;border-radius:16px;background:#eef2f9;border:1px solid #d9e2f0;box-shadow:0 34px 70px -24px rgba(6,20,48,.6);text-align:start}
+.win>p{display:flex;align-items:center;gap:7px;padding:10px 16px}.win>p i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.win>p i+i{background:#f5bd4f}.win>p i+i+i{background:#61c98a}.win span{margin-inline-start:8px;padding:3px 12px;border-radius:7px;background:#fff;font:500 12px "JetBrains Mono",monospace;color:var(--mid)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:24px;color:#fff;background:radial-gradient(40% 70% at 85% 0,rgba(217,110,2,.34),transparent),linear-gradient(120deg,var(--night),#0c2f7c 75%,#113a90)}
+.stats>div{padding:28px 24px}.stats>div+div{border-inline-start:1px solid rgba(255,255,255,.12)}.num{font:800 42px/1 "Plus Jakarta Sans",sans-serif}.stats p{margin-top:8px;color:var(--pale);font-size:14.5px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.card p{margin-top:8px;color:var(--soft);font-size:15px}
+.tag{display:inline-block;margin-bottom:12px;padding:4px 11px;border-radius:99px;background:#e6eefa;color:var(--navy);font-size:12.5px;font-weight:700}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.tabs button{padding:8px 16px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--mid);font-size:14px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.shot-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -24px rgba(6,20,48,.3)}
+.shot-cap{padding:14px 20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mid);background:var(--tint)}
+
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stack dl{border:1px solid var(--line);border-radius:18px;padding:6px 22px;background:#fff}.stack dl div{display:grid;grid-template-columns:180px 1fr;gap:8px 20px;padding-block:12px}.stack dl div+div{border-top:1px solid var(--line)}.stack dt{font-weight:700;color:var(--navy)}.stack dd{color:var(--mid)}
+
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.chat{display:flex;flex-direction:column;height:420px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -28px rgba(6,20,48,.35)}
+.chat-h{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(120deg,var(--night),var(--navy))}
+.chat-h img{width:36px;height:36px;border-radius:8px}
+.log{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px;overflow-y:auto;background:var(--tint)}
+.log p{max-width:88%;padding:11px 15px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.log .a{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.log .q{align-self:flex-end;background:var(--navy);color:#fff;font-weight:600}
+.picks{display:grid;gap:10px}.picks button{padding:13px 16px;border:1px solid var(--edge);border-radius:14px;background:#fff;text-align:start;font-weight:700;color:var(--ink)}.picks button:hover{border-color:var(--blue);background:var(--tint)}
+
+.cta{padding:36px;border-radius:24px;color:#fff;text-align:center;background:radial-gradient(40% 70% at 80% 100%,rgba(217,110,2,.42),transparent),linear-gradient(130deg,var(--night),var(--navy) 55%,var(--blue))}
+.cta h2{color:#fff}.cta p{margin:12px auto 0;max-width:56ch;color:var(--pale)}
+footer{padding-block:28px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.stats,.cards,.roles,.asks{grid-template-columns:1fr}.stack dl div{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="me" href="../index.html#physiochart"><img src="img/logo.svg" alt="PhysioChart"><span><b>PhysioChart</b><small>Booking, SOAP &amp; Rehab</small></span></a>
+    <span class="links">
+      <a href="../index.html#physiochart">Home</a>
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#roles">Roles</a>
+      <a href="#faq">Questions</a>
+    </span>
+    <span class="acts">
+      <a class="btn ghost" href="https://physiochart.xo.je" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn hot" href="https://physiochart.xo.je/?tour=1" target="_blank" rel="noopener">Product tour</a>
+    </span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Physiotherapy booking, SOAP notes &amp; <em>exercise plans</em> in one clinic workspace</h1>
+      <p class="sub">Self-hosted Laravel 13 web app for independent physiotherapists, sports rehab, chiropractic, and osteopathy clinics. Map pain on an interactive body chart, track VAS and ROM progress, share mobile exercise plans, and invoice every visit.</p>
+      <div class="go" style="margin-top:22px">
+        <a class="btn hot" href="https://physiochart.xo.je" target="_blank" rel="noopener">Open live demo</a>
+        <a class="btn ghost" href="https://physiochart.xo.je/?tour=1" target="_blank" rel="noopener">Product tour</a>
+        <a class="btn ghost" href="https://vibe96.com/b/abdullah" target="_blank" rel="noopener">Buy on vibe96 · $79 launch</a>
+      </div>
+      <ul class="checks">
+        <li>Interactive Body Chart</li>
+        <li>Encrypted SOAP Notes</li>
+        <li>Home Exercise Plans (HEP)</li>
+        <li>7 Built-In Languages (incl. Arabic RTL)</li>
+        <li>Shared Hosting Ready</li>
+      </ul>
+      <div class="win">
+        <p><i></i><i></i><i></i><span>physiochart · SOAP session notes &amp; interactive body chart</span></p>
+        <img src="img/06-soap-bodychart-en.png" width="1920" height="1080" alt="PhysioChart SOAP session notes with interactive anterior and posterior body chart pain map">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div><div class="num">$79</div><p>Launch offer ($99 regular single-site licence on vibe96)</p></div>
+        <div><div class="num">7</div><p>Languages: EN, AR (RTL), BN, ES, PT, FR &amp; HI</p></div>
+        <div><div class="num">5</div><p>Auto-scored outcome scales: PSFS, ODI, NDI, QuickDASH &amp; LEFS</p></div>
+        <div><div class="num">0</div><p>Queue workers, symlinks, or security advisories</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="tint">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Live app screenshots (1920 × 1080)</p>
+        <h2>Walk through every clinical workflow</h2>
+        <p class="lead">Every screenshot below comes directly from the running PhysioChart v1.0.0 Laravel application with sample rehabilitation clinic data.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-img="img/06-soap-bodychart-en.png" data-cap="Encrypted SOAP Session Notes & Interactive SVG Body Chart — VAS pain (rest/activity), ROM goniometry, modalities, click-to-place pain pins, Sign & Lock immutability, addendums, and AI patient recap.">SOAP &amp; Body Chart</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/07-patient-timeline-en.png" data-cap="Patient Recovery Timeline — longitudinal VAS pain drop, ROM improvements, validated outcome measures (PSFS, ODI, NDI, QuickDASH, LEFS), session packages, consents, private attachments, and access audit log.">Recovery Timeline</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/03-exercise-plan-en.png" data-cap="Home Exercise Program (HEP) — mobile-friendly private patient link with original SVG posture diagrams, sets/reps/hold/precautions, print/PDF view, and one-tap completion check-off.">Exercise Plan (HEP)</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/05-dashboard-en.png" data-cap="Clinic Overview Dashboard — today's visits, active exercise plans, pending reminders, outstanding dues, quick check-in, and one-click SOAP session start.">Clinic Dashboard</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/02-booking-en.png" data-cap="Accountless Online Booking & Waitlist — in-clinic or home-visit booking with DB-locked therapist and treatment-room conflict checks.">Online Booking</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/04-consent-en.png" data-cap="Digital Intake & Touch-Signature Consent — patients review medical history and sign right on their phone before the first session.">Intake Consent</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/08-billing-packages-en.png" data-cap="Per-Session Invoicing & Rehab Packages — sell 5- or 10-session recovery packs with FIFO credit deduction, record Cash/Card/Bank/bKash, or accept Stripe & SSLCOMMERZ online.">Billing &amp; Packages</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/09-soap-bodychart-ar-rtl.png" data-cap="Full Arabic RTL layout — mirrored navigation, SOAP notes, and interactive body chart designed for GCC and Middle East clinics.">Arabic (RTL)</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/10-dashboard-bn.png" data-cap="Bangla interface — crisp Hind Siliguri typography for physiotherapy and rehab clinics across Bangladesh.">Bangla</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/11-dashboard-es.png" data-cap="Spanish interface — ready for Spain and Latin America alongside Portuguese, French, and Hindi.">Spanish</button>
+        <button type="button" role="tab" aria-selected="false" data-img="img/01-home-en.png" data-cap="Public Clinic Landing Page — services, therapists, online booking CTA, sample exercise plan, and interactive product tour.">Public Home</button>
+      </div>
+      <div class="shot-frame">
+        <img id="shotImg" src="img/06-soap-bodychart-en.png" width="1920" height="1080" alt="PhysioChart screenshot preview">
+        <p id="shotCap" class="shot-cap">Encrypted SOAP Session Notes &amp; Interactive SVG Body Chart — VAS pain (rest/activity), ROM goniometry, modalities, click-to-place pain pins, Sign &amp; Lock immutability, addendums, and AI patient recap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Built for physiotherapy &amp; rehab teams</p>
+        <h2>Clinical depth without hospital ERP bloat</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="tag">Booking &amp; Waitlist</span><h3>Conflict-free scheduling</h3><p>Accountless in-clinic or home-visit booking with DB-locked overlap checks across both therapists and treatment rooms/equipment.</p></article>
+        <article class="card"><span class="tag">Clinical Records</span><h3>Encrypted SOAP &amp; Body Chart</h3><p>SOAP fields encrypted at rest, Copy from Last Visit, anterior/posterior clickable pain pins, Sign &amp; Lock immutability, and addendums.</p></article>
+        <article class="card"><span class="tag">Patient Adherence</span><h3>Home Exercise Plans (HEP)</h3><p>Curated exercise library with original SVG posture diagrams, sets/reps/hold/precautions, WhatsApp share, and mobile completion check-off.</p></article>
+        <article class="card"><span class="tag">Evidence-Based Care</span><h3>VAS, ROM &amp; Outcome Scales</h3><p>Track VAS pain drops, goniometry ROM gains, and validated PSFS, ODI, NDI, QuickDASH, and LEFS outcome scores on one timeline.</p></article>
+        <article class="card"><span class="tag">Revenue &amp; Retention</span><h3>Per-session billing &amp; packs</h3><p>One-click session invoices, prepaid 5/10-session packages with FIFO credit draw-down, Cash/Card/Bank/bKash, plus Stripe &amp; SSLCOMMERZ.</p></article>
+        <article class="card"><span class="tag">Security &amp; Hosting</span><h3>Zero-symlink &amp; strict CSP</h3><p>Authorized private attachment streaming without symlinks, strict nonce CSP, record-access audit logs, and browser <code>/install</code> setup.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" class="tint">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Role-based access</p>
+        <h2>Four focused clinic roles</h2>
+      </div>
+      <div class="roles">
+        <div class="card"><h3>Clinic Admin</h3><p>Full clinic control: staff accounts, rooms, services, settings, encrypted API/payment keys, billing, and audit logs.</p></div>
+        <div class="card"><h3>Physiotherapist</h3><p>Assigned appointments, encrypted SOAP notes, interactive body chart, outcome measures, HEP builder, and private attachments.</p></div>
+        <div class="card"><h3>Receptionist</h3><p>Front-desk scheduling, waitlist, patient check-in, WhatsApp reminders, session packages, and billing without reading private SOAP notes.</p></div>
+        <div class="card"><h3>Patient Portal</h3><p>Self-service portal for upcoming visits, active exercise plans with completion logging, recovery progress, consents, and invoices.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="wrap">
+      <div class="head"><p class="eye">Under the hood</p><h2>Technical summary</h2></div>
+      <dl>
+        <div><dt>Framework &amp; Stack</dt><dd>Laravel 13.50.0, PHP 8.3+, MySQL 8.0+ / MariaDB 10.6+, Blade, Tailwind CSS 4.3.5, Vite 8.4.6, plain JavaScript.</dd></div>
+        <div><dt>Shared Hosting</dt><dd>Runs on standard cPanel shared hosting with zero queue workers, zero symlinks, and automatic first-visit <code>.env</code> + <code>APP_KEY</code> creation via <code>/install</code>.</dd></div>
+        <div><dt>Tests &amp; Security</dt><dd>9 automated PHPUnit tests (101 assertions), Laravel Pint passed, 0 Composer advisories, 0 npm vulnerabilities, strict nonce CSP, and dual route + controller Gate authorization.</dd></div>
+        <div><dt>Good to Know</dt><dd>Single clinic per installation. Self-hosted with encrypted clinical notes and audit logging; clinics remain responsible for local health-data regulations (HIPAA, GDPR, DHA, NPHIES). Does not include hospital pharmacy POS or native mobile apps.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" class="tint">
+    <div class="wrap">
+      <div class="head"><p class="eye">Questions</p><h2>Ask about PhysioChart</h2></div>
+      <div class="asks">
+        <div class="chat">
+          <div class="chat-h"><img src="img/logo.svg" alt=""><div><b>PhysioChart Assistant</b><br><small>Tap any question to read the answer</small></div></div>
+          <div id="chatLog" class="log"><p class="a">Hi! Pick any question on the right to see how PhysioChart installs, protects patient records, and handles SOAP notes, body charts, and 7 languages.</p></div>
+        </div>
+        <div class="picks">
+          <button type="button" data-q="Does PhysioChart run on normal cPanel shared hosting?" data-a="Yes. Upload physiochart-1.0.0.zip to public_html, create an empty MySQL database, and visit /install. PhysioChart creates .env automatically and walks you through setup using storage/setup-key.txt — no SSH, queue worker, or symlink needed.">Does PhysioChart run on normal cPanel shared hosting?</button>
+          <button type="button" data-q="How are patient clinical notes and attachments protected?" data-a="SOAP notes, medical alerts, and consent history are stored encrypted at rest using Laravel's APP_KEY. Receptionists cannot read SOAP notes, signed notes lock permanently (only addendums allowed), and X-ray/MRI uploads stream from private storage via MediaController with Gate authorization and no-store headers.">How are patient clinical notes and attachments protected?</button>
+          <button type="button" data-q="Which 7 languages are included?" data-a="English, Arabic (with full right-to-left layout), Bangla, Spanish, Portuguese, French, and Hindi — all verified by automated key-parity tests and switchable in one click.">Which 7 languages are included?</button>
+          <button type="button" data-q="Do pre-visit reminders require a paid WhatsApp API?" data-a="No. Every booking automatically queues a pre-visit reminder with one-click WhatsApp (wa.me) dispatch at zero API cost. If you also want automated SMS webhooks, an optional token-gated cron/timer endpoint is built in.">Do pre-visit reminders require a paid WhatsApp API?</button>
+          <button type="button" data-q="What is the pricing and licence?" data-a="PhysioChart is $99 regular for a single-site licence on vibe96, with a $79 limited-time launch offer. You get full unencrypted Laravel source code with zero monthly per-therapist fees.">What is the pricing and licence?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready to unify booking, SOAP notes &amp; rehab plans?</h2>
+        <p>Full Laravel 13 source code, shared-hosting ZIP, Docker Compose, SQL schema, automated tests, and setup guide included.</p>
+        <div class="go" style="margin-top:22px">
+          <a class="btn hot" href="https://vibe96.com/b/abdullah" target="_blank" rel="noopener">Get PhysioChart on vibe96 ($79 launch)</a>
+          <a class="btn ghost" href="../index.html#physiochart">Back to Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PhysioChart v1.0.0 · Built by Abdullah</span>
+    <span>All patients, therapists, and clinical records in screenshots are fictional sample data.</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected','false')});
+    btn.setAttribute('aria-selected','true');
+    document.getElementById('shotImg').src=btn.dataset.img;
+    document.getElementById('shotCap').textContent=btn.dataset.cap;
+  });
+});
+document.querySelectorAll('.picks button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var log=document.getElementById('chatLog');
+    var q=document.createElement('p');q.className='q';q.textContent=btn.dataset.q;
+    var a=document.createElement('p');a.className='a';a.textContent=btn.dataset.a;
+    log.appendChild(q);log.appendChild(a);log.scrollTop=log.scrollHeight;
+  });
+});
+</script>
+</body>
+</html>
